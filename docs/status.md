@@ -8,7 +8,7 @@
 |---|---|
 | Architecture document | Not started |
 | Initial service diagram | Not started |
-| Communication decision record | In progress — D1 options documented, team decision pending |
+| Communication decision record | Implemented, unverified — D1–D4 decided ([communication.md](decisions/communication.md)) |
 | MVP definition | Not started |
 
 ## Blockers / missing inputs
@@ -27,4 +27,6 @@
 - Requirements checklist still covers intro + Task 0 only; extend it with Tasks 1–8 self-validation items.
 
 ## Next step
-Team fills in [decisions/team-questionnaire-ar.md](decisions/team-questionnaire-ar.md) at the next meeting; then we record the decisions and write the architecture document.
+1. Finish Task 0 deliverables: architecture document + service diagram (Sultan drives), MVP definition (Mohammed drives), review of the communication decision record (Sultan).
+2. Decide questionnaire Part B (Q11–Q16) — required before the foundation session.
+3. Foundation session together (Task 1), then the team discusses and confirms the implementation split in `plan.md`.

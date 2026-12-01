@@ -1,0 +1,60 @@
+# Work plan (proposal — to be confirmed by the team)
+
+## Team goal
+Current focus: **Task 0** then **Task 1**. The team wants to finish early to leave room for problems.
+No fixed dates are recorded here; milestones are ordered by dependency.
+
+## Learning rule
+Every member works on **database, backend and frontend** at least once, and can explain all three.
+Roles rotate per deliverable: **Driver** (implements/drafts) → **Reviewer** (checks reasoning and correctness) → **Validator/Explainer** (verifies against the assignment and explains it to the others).
+
+## Milestone M0 — Task 0: Architecture and Planning (no code)
+| Deliverable | Area | Driver | Reviewer | Validator | Status |
+|---|---|---|---|---|---|
+| Team decisions — Part A | all | Whole team | — | — | Done (2026-12-01) |
+| Team decisions — Part E (roles, Git workflow) | all | Whole team | — | — | Not started |
+| Communication decision record | backend/frontend | Abdullah | Sultan | Mohammed | Implemented, unverified (awaiting review) |
+| Architecture document + service diagram | all | Sultan | Mohammed | Abdullah | Not started |
+| MVP definition | all | Mohammed | Abdullah | Sultan | Not started |
+
+## Milestone M1 — Task 1: Database Design and Backoffice Foundation
+Requires before starting: Part B of the questionnaire (Q11–Q16). Q9 framework is decided (Flask / FastAPI).
+| Deliverable | Area | Driver | Reviewer | Validator | Status |
+|---|---|---|---|---|---|
+| Schema documentation | database | Abdullah | Sultan | Mohammed | Not started |
+| SQLAlchemy models | database + backend | Sultan | Mohammed | Abdullah | Not started |
+| Initialization script (admin, 2+ branches, sample stock) | database + backend | Mohammed | Abdullah | Sultan | Not started |
+| Stock validation rules + explanation | backend | Abdullah | Mohammed | Sultan | Not started |
+
+## Implementation split (Tasks 1–7) — proposal, to be confirmed by the team
+
+### Step 1 — Shared foundation, built together (Task 1)
+Mob programming: one screen, one person types, the others guide; switch typist regularly.
+- Docker Compose with Product API and PostgreSQL running.
+- Schema, SQLAlchemy models, initialization script.
+- **Contracts** agreed and written down so nobody waits later: `current_user` (with `role`, `branch_id`), `@login_required`, `@role_required(...)`, Product API client functions, MCP tool names and inputs/outputs, AI endpoint request/response shape.
+
+### Step 2 — Three parallel tracks
+| Track | Owner | Database | Backend | Frontend |
+|---|---|---|---|---|
+| 1. Accounts & security: login, password hashing, sessions, role checks; then admin user management (Tasks 2, 3.2) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages |
+| 2. Stock: add / remove / consult / list, validation, no negative stock, product selection from Product API (Tasks 1.4, 3.1, 3.3) | Mohammed | `stock` table, safe atomic updates | Validation rules, Product API client (Flask) | Stock pages |
+| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini, Client Web Interface (Tasks 4, 5, 6) | Sultan | Read-only stock queries | MCP tools, agent (FastAPI) | Question page |
+
+Dependency notes:
+- Track 1 delivers the role checks early; Track 2 uses the agreed contract until then.
+- Track 3 depends only on the Product API (already available) and the schema from Step 1.
+- Mohammed owns the Gemini API key and shares it privately with Sultan (local `.env`, never committed).
+- If Track 1 finishes first, Abdullah takes the Client Web Interface from Track 3 (heaviest track); a stub AI endpoint lets the page be built before the real service is ready.
+
+### Step 3 — Rules that keep shared understanding
+1. Every Pull Request is reviewed by a member from another track.
+2. After each task, a walkthrough: each owner explains their track to the others (Task 8: every member presents and answers technical questions).
+3. Integrate as soon as a piece works; do not wait for the end (Task 7.1).
+
+### Step 4 — Integration and testing together (Task 7)
+
+## Frontend rotation (later tasks)
+Covered by the tracks above: every owner builds the pages of their own feature.
+
+See also: [extra-plans.md](extra-plans.md) for optional ideas outside the MVP.
