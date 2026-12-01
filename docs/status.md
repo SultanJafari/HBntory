@@ -1,7 +1,7 @@
 # Project status
 
 **Current task:** 0. Architecture and Planning — In progress
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## Task 0 deliverables
 | Deliverable | Status |
@@ -12,7 +12,9 @@
 | MVP definition | Not started |
 
 ## Blockers / missing inputs
-- None. Product API reviewed: see [external-product-api.md](external-product-api.md).
+- Q8: Mohammed asks the mentors whether Holberton provides an AI provider or key (Gemini trial meanwhile).
+- Q10: confirm Docker Desktop is installed for all three members.
+- None other. Product API reviewed: see [external-product-api.md](external-product-api.md).
 
 ## Open decisions
 1. Backoffice: REST + HTML/CSS/JS **or** Server-Side Rendering — recommendation: SSR. Abdullah understands both options; team discussion postponed to the next meeting. See [decisions/communication.md](decisions/communication.md).
