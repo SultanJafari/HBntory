@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Obsidian: personal vault settings stay local
+.obsidian/
+.trash/
