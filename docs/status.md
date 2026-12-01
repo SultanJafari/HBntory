@@ -1,14 +1,14 @@
 # Project status
 
 **Current task:** 0. Architecture and Planning — In progress
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## Task 0 deliverables
 | Deliverable | Status |
 |---|---|
 | Architecture document | Not started |
 | Initial service diagram | Not started |
-| Communication decision record | In progress — D1 options documented, team decision pending |
+| Communication decision record | In progress — D1–D4 options documented, team decisions pending |
 | MVP definition | Not started |
 
 ## Blockers / missing inputs
@@ -23,7 +23,7 @@
 
 ## Notes
 - Full official text (intro + tasks 0–8) saved in [requirements/assignment.md](requirements/assignment.md).
-- Task 5.3 adds a third stock-access option (controlled internal API); D4 now has three options.
+- Task 5.3 adds a third stock-access option (controlled internal API); D4 in communication.md now lists all three.
 - Requirements checklist still covers intro + Task 0 only; extend it with Tasks 1–8 self-validation items.
 
 ## Next step
