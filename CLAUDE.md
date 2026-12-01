@@ -6,7 +6,7 @@ Team: Abdullah Almuqbali, Mohammed Alzouman, Sultan Jaafari.
 ## At the start of every session
 0. Remind the member to run `git pull` so they work on the latest version.
 1. Read `docs/status.md` (current task, blockers, next step).
-2. Read `docs/progress-log.md` (who did what, and when).
+2. Read `docs/progress-log.md` (who did what, and when) and the latest file in `docs/meetings/`.
 3. Read `docs/requirements/assignment.md` (official text, source of truth) and `docs/requirements/checklist.md` before planning or changing scope.
 4. Ask the person which team member they are, and attribute work to them in the progress log.
 

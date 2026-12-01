@@ -18,7 +18,7 @@ Roles rotate per deliverable: **Driver** (implements/drafts) → **Reviewer** (c
 | MVP definition | all | Mohammed | Abdullah | Sultan | Not started |
 
 ## Milestone M1 — Task 1: Database Design and Backoffice Foundation
-Requires before starting: Part B of the questionnaire (Q11–Q16). Q9 framework is decided (Flask / FastAPI).
+Prerequisites decided: Part B (DD7–DD12) and framework (DD5). Remaining before coding: Task 0 deliverables.
 | Deliverable | Area | Driver | Reviewer | Validator | Status |
 |---|---|---|---|---|---|
 | Schema documentation | database | Abdullah | Sultan | Mohammed | Not started |

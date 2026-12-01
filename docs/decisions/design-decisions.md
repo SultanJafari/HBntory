@@ -87,3 +87,36 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main benefit:** Simple, one command, easy for the mentor to run (Task 7.3 "How to initialize the database").
 **Main limitation:** No migration history: if the schema changes, the development database is dropped and recreated (acceptable because all data is test data).
 **Reason:** Task 1.3 accepts an "initialization script or migration strategy" and forbids hardcoded plain-text passwords. A migration tool (e.g. Alembic) would add a tool to learn without serving a requirement at this project size.
+
+## DD11 — Stock validation in two layers with a database row lock
+
+**Status:** Decided by the team on 2026-12-01 (proposed by Mohammed).
+**Selected option:**
+1. **Application layer (Backoffice, Flask):** quantity is a positive integer; the branch is the user's own branch and exists; the SKU exists in the Product API (when adding). Clear messages for the user.
+2. **Database layer (PostgreSQL):** `CHECK (quantity >= 0)` on `stock`, and every add/remove runs in a transaction that locks the stock row (`SELECT ... FOR UPDATE`), re-checks availability, then updates.
+**Main benefit:** Clear user feedback and a guarantee that stock never becomes negative, even when two users remove stock at the same moment (race condition).
+**Main limitation:** Rules exist in two places, and concurrent operations on the same stock row wait for each other briefly.
+**Reason:** Task 1.4 lets us choose the placement but requires an explanation; the mandatory rule "Stock quantity must never become negative" must hold for concurrent requests, not only sequential ones. An in-process Python lock is not enough because several Backoffice workers may run; the database is the shared point of truth.
+
+## DD12 — Behaviour when the Product API is unavailable
+
+**Status:** Decided by the team on 2026-12-01 (proposed by Mohammed and Claude).
+**Selected option:** Differentiate by operation.
+- **Add stock:** rejected with a clear message ("the product cannot be verified right now"), because the SKU's existence cannot be checked.
+- **Remove stock:** allowed — it only touches our database, and the SKU was verified when it was first added.
+- **View / list stock:** allowed — show SKU and quantity from our database, with product details marked "temporarily unavailable".
+**Main benefit:** Branch work continues during a Product API outage without ever accepting an unverified product.
+**Main limitation:** No new products can be added to a branch until the Product API is back; product names are missing from pages during the outage.
+**Reason:** Task 1.4 requires product identifiers to exist in the Product API "when applicable"; the Product API contract asks integrations to handle unavailability (`force_error=true` → 503) and slow responses. SKUs (DD7) stay readable even without names.
+
+## DD13 — Session-based authentication for the Backoffice
+
+**Status:** Decided by the team on 2026-12-01 (proposed by Mohammed and Claude).
+**Selected option:** Server-side session identified by a signed session cookie (Flask). On every request the server loads the user and checks that the account is active (not soft-deleted) before serving the page.
+**Main benefit:** Fits SSR (D1): the browser sends the cookie automatically; checking the user on every request means a soft-deleted user loses access immediately.
+**Main limitation:** Cookie-based sessions require CSRF protection on every form; the session secret key must be kept in `.env`.
+**Reason:** Task 2.1 allows session or token authentication and requires a justification. Tokens (e.g. JWT) suit separate API clients but are hard to revoke before expiry, while the assignment requires that soft-deleted users cannot access the system.
+
+## DD14 — Password hashing (pending)
+
+**Status:** Pending team confirmation. Proposal (Mohammed, Claude): **Argon2id**; re-check current OWASP parameters when Task 2 starts.

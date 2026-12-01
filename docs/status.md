@@ -14,6 +14,7 @@
 ## Blockers / missing inputs
 - Q8: Mohammed asks the mentors whether Holberton provides an AI provider or key (Gemini trial meanwhile).
 - Q10: confirm Docker Desktop is installed for all three members.
+- Q18 password hashing: Argon2id proposed, team confirmation pending (DD14).
 - None other. Product API reviewed: see [external-product-api.md](external-product-api.md).
 
 ## Open decisions
@@ -29,6 +30,8 @@
 - Requirements checklist still covers intro + Task 0 only; extend it with Tasks 1–8 self-validation items.
 
 ## Next step
+Latest meeting summary and next-day plan (Arabic): [meetings/2026-12-01-ar.md](meetings/2026-12-01-ar.md)
+
 1. Finish Task 0 deliverables: architecture document + service diagram (Sultan drives), MVP definition (Mohammed drives), review of the communication decision record (Sultan).
-2. Decide questionnaire Part B (Q11–Q16) — required before the foundation session.
+2. ~~Decide questionnaire Part B~~ — done (DD7–DD12).
 3. Foundation session together (Task 1), then the team discusses and confirms the implementation split in `plan.md`.

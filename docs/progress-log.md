@@ -2,6 +2,8 @@
 
 Newest first. Format: `YYYY-MM-DD — Member — what was done (evidence/link)`.
 
+- 2026-12-01 — Team — Decided Q17: session-based authentication (DD13). Q18 hashing still pending (Argon2id proposed).
+- 2026-12-01 — Team — Decided questionnaire Part B (DD7–DD12: SKU, one users table with role constraint, three tables only, idempotent seed script, two-layer validation with row lock, Product API outage behaviour). Recorded by Abdullah with Claude.
 - 2026-12-01 — Abdullah — Merged Mohammed's branch changes (options for D2–D4, `mohammed-proposals.md`) with the team decisions, with Claude.
 - 2026-12-01 — Abdullah — Proposed the implementation split with Claude (shared foundation + three tracks: Abdullah accounts/security, Mohammed stock, Sultan AI side). Pending team confirmation. See `docs/plan.md`.
 - 2026-12-01 — Team (Abdullah, Sultan, Mohammed) — Meeting: decided Part A (D1 SSR, D2 REST, D3 Streamable HTTP, D4 extend own MCP read-only, DD1–DD6). Abdullah recorded the decisions with Claude. Mohammed owns the Gemini API key.
