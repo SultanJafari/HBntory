@@ -51,11 +51,11 @@ Format per decision: selected option, main benefit, main limitation, reason.
 ## DD6 — Run all services with Docker Compose
 
 **Status:** Decided by the team on 2026-12-01.
-**Selected option:** One `docker-compose.yml` at the repository root starts the Product API, PostgreSQL, Backoffice, Product MCP Server, AI Query Service and Client Web Interface on one internal Docker network.
+**Selected option:** One `docker-compose.yml` at the repository root starts the Product API, PostgreSQL, Backoffice, Product MCP Server and AI Query Service (which also serves the Client Web Interface, DD15) on one internal Docker network.
 **Main benefit:** One command (`docker compose up`) runs the whole system the same way on every member's machine and on the mentor's machine (Task 7.3: "sufficient for a mentor to run and evaluate your project"); services reach each other by name on the internal network.
 **Main limitation:** Every member needs Docker installed and must learn its basics; debugging inside containers is less direct than running a script locally.
 **Reason:** The Product API is already delivered as a Docker container, the suggested project structure includes `docker-compose.yml`, and several decisions (D3 MCP as separate service, DD3 PostgreSQL in its own container) assume separate containers on one network.
-**Exposure rule:** Only the Backoffice and the Client Web Interface are published to the host; the MCP server and the database stay on the internal network (least privilege).
+**Exposure rule:** Only the Backoffice and the AI Query Service (with the client page, DD15) are published to the host, plus the Product API during development; the MCP server and the database stay on the internal network (least privilege). Updated 2026-12-02 to match DD15 and architecture.md.
 
 ## DD7 — Stock references products by SKU
 
@@ -127,6 +127,19 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main limitation:** The public page and the AI endpoint share one container; a separate static server (e.g. nginx) would separate them further.
 **Reason:** The assignment requires the AI Query Service to be independent from the Backoffice and describes it as "the backend that serves the Client Web Interface"; it sets no rule on how the static page is delivered. Keeping the page in its own `client_web/` folder keeps the separation clear in the repository.
 
-## DD14 — Password hashing (pending)
+## DD14 — Password hashing with Argon2id
 
-**Status:** Pending team confirmation. Proposal (Mohammed, Claude): **Argon2id**; re-check current OWASP parameters when Task 2 starts.
+**Status:** Decided by the team on 2026-12-02 (proposed by Mohammed and Claude).
+**Selected option:** Argon2id through the `argon2-cffi` library, with parameters at or above the current OWASP minimum (19 MiB memory, 2 iterations, parallelism 1).
+**Main benefit:** Memory-hard, so guessing passwords with GPUs is expensive; a random salt is generated per password and stored with the hash and parameters in one string, so verification needs only that string.
+**Main limitation:** One extra dependency; hashing is deliberately slow and memory-heavy, so it is used only at login, at password changes and in the seed script.
+**Reason:** Task 2.2 requires a mechanism designed for password storage and names Argon2 as an example; OWASP lists Argon2id first. A general-purpose hash such as plain SHA256 is fast and unsalted, so leaked hashes could be cracked quickly with GPUs or precomputed tables.
+**Reference:** https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+
+## DD16 — Product API built from the official repository by Docker Compose
+
+**Status:** Decided by the team on 2026-12-02.
+**Selected option:** `docker-compose.yml` builds the `external-products-api` service directly from the official GitHub repository, pinned to the reviewed commit `08497b1` (`https://github.com/hbtn-edu/hbntory-products-api.git#08497b1263a39aaddaf43a405722cbe93fc25b78`). No Product API code is copied into our repository.
+**Main benefit:** One command runs everything for members and the mentor; the provided service stays exactly as published, and the pin guarantees everyone builds the same version.
+**Main limitation:** The first build needs internet access to GitHub; a new official version is picked up only when we change the pinned commit on purpose.
+**Reason:** The assignment provides the Product API "as a Docker container" from its repository. Copying it would duplicate code we must not change, and a manual clone beside our repository would add a setup step for every member and the mentor.

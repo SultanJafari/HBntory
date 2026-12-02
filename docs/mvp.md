@@ -22,7 +22,7 @@ The MVP is complete only when all of the following work together and are verifie
 
 | Step | Milestone | Content | Done when |
 |---|---|---|---|
-| 1 | **Walking skeleton** | Docker Compose starts Product API + PostgreSQL + empty Backoffice, AI service and MCP server; each answers a health check | `docker compose up` shows all services running |
+| 1 | **Docker base** | Docker Compose starts Product API + PostgreSQL with health checks; `.env.example` lists the settings of every service. Each track adds its own service (with a health check) as soon as it runs | `docker compose up` shows Product API and PostgreSQL healthy; each added service is healthy |
 | 2 | **Data foundation** (Task 1) | Schema, SQLAlchemy models, seed script (admin, ≥2 branches, sample stock), stock validation + row lock; contracts written | Seed runs twice without duplicates; negative stock impossible |
 | 3 | **Access control** (Task 2) | Login, sessions, password hashing, role checks, soft-delete rejection | Anonymous, wrong-role and deleted-user access are rejected |
 | 4 | **Backoffice features** (Task 3) | Employee stock pages; admin user pages; product search from the Product API | All U-* and A-* items work through the pages |
@@ -54,7 +54,7 @@ Not planned: additional admin accounts, SSL/TLS (not required), migration tool (
 ## 5. Risks to watch
 | Risk | Mitigation |
 |---|---|
-| Late integration | Walking skeleton first; integrate per piece |
+| Late integration | Docker base first; every service joins `docker-compose.yml` as soon as its health check works, not when its features are finished |
 | Gemini free-tier quota | Check quota early; keep test questions few; key in `.env` |
 | Concurrent stock updates | Row lock + DB constraint (DD11), with a test |
 | Members understanding only their track | Cross-track reviews and walkthroughs after each task |

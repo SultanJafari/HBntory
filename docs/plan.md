@@ -12,10 +12,10 @@ Roles rotate per deliverable: **Driver** (implements/drafts) → **Reviewer** (c
 | Deliverable | Area | Driver | Reviewer | Validator | Status |
 |---|---|---|---|---|---|
 | Team decisions — Part A | all | Whole team | — | — | Done (2026-12-01) |
-| Team decisions — Part E (roles, Git workflow) | all | Whole team | — | — | Not started |
+| Team decisions — Part E (roles, Git workflow) | all | Whole team | — | — | In progress — Git rule decided 2026-12-02 (no merge into `main` without team discussion); track split after the foundation |
 | Communication decision record | backend/frontend | Abdullah | Sultan | Mohammed | Implemented, unverified (awaiting review) |
-| Architecture document + service diagram | all | Sultan | Mohammed | Abdullah | Not started |
-| MVP definition | all | Mohammed | Abdullah | Sultan | Not started |
+| Architecture document + service diagram | all | Sultan | Mohammed | Abdullah | Implemented, unverified — draft v1, team review pending |
+| MVP definition | all | Mohammed | Abdullah | Sultan | Implemented, unverified — draft v1, team review pending |
 
 ## Milestone M1 — Task 1: Database Design and Backoffice Foundation
 Prerequisites decided: Part B (DD7–DD12) and framework (DD5). Remaining before coding: Task 0 deliverables.

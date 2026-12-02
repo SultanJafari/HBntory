@@ -8,6 +8,7 @@ Reviewed version: commit `08497b1` ("HBntory Products API v0.1"; service reports
 - `docker compose up --build` in the API repo → host URL `http://localhost:5001`.
 - From another container on the same Compose network: `http://external-products-api:5000`.
 - No authentication.
+- In HBNTORY, our `docker-compose.yml` builds it directly from the official repository pinned to commit `08497b1` (DD16, [decisions/design-decisions.md](decisions/design-decisions.md)); service name `external-products-api`, published on `127.0.0.1:5001` for development only.
 
 ## Endpoints we expect to use
 | Method | Path | Use in HBNTORY |

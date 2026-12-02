@@ -128,6 +128,5 @@ HBntory/
 ```
 
 ## 10. Open points
-- DD14 password hashing: Argon2id proposed, team confirmation pending (needed before Task 2).
 - Exact MCP tool names, inputs and outputs: defined in Task 4 (proposal in [mohammed-proposals.md](decisions/mohammed-proposals.md), Q20).
 - Supported question types and out-of-scope reply: defined in Task 5.
