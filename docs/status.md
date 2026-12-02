@@ -1,7 +1,7 @@
 # Project status
 
 **Current task:** 0. Architecture and Planning — In progress
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ## Task 0 deliverables
 | Deliverable | Status |
@@ -12,8 +12,7 @@
 | MVP definition | Not started |
 
 ## Blockers / missing inputs
-- Q8: Mohammed asks the mentors whether Holberton provides an AI provider or key (Gemini trial meanwhile).
-- Q10: confirm Docker Desktop is installed for all three members.
+- Q10: confirm Docker Desktop and Python are installed for all three members (Mohammed: done — Git, Docker, Python 3.14).
 - Q18 password hashing: Argon2id proposed, team confirmation pending (DD14).
 - None other. Product API reviewed: see [external-product-api.md](external-product-api.md).
 

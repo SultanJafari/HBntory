@@ -34,6 +34,7 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main benefit:** Cloud model with function (tool) calling, which the agent needs to call MCP tools; a free tier exists for experimentation.
 **Main limitation:** Requires an API key and internet access; free-tier quotas are limited and Google changes them over time (see the official rate-limits page). One visitor question can need several model calls (one per tool-call round), so quotas are consumed faster than the number of questions suggests.
 **Reason:** The team prefers a reliable cloud model for grounded, tool-based answers over a weaker local model.
+**Update 2026-12-02:** Gemini confirmed as the provider; no other provider is planned.
 **Rules:** The key lives only in `.env` (ignored by Git) and is read from an environment variable; never in code, docs or commits. Check the current quota for the chosen model in Google AI Studio before testing.
 **Key owner:** Mohammed creates and manages the key; each member gets their own copy in a local `.env` through a private channel, never committed.
 **Reference:** https://ai.google.dev/gemini-api/docs/rate-limits
@@ -63,6 +64,7 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main benefit:** Human-readable in the database, logs and tests (the category code is visible), which makes debugging and manual validation easier; the Product API detail endpoint accepts SKUs directly (`/api/v1/products/{id_or_sku}`).
 **Main limitation:** A text key is longer than an integer; if the supplier ever changed a SKU, stock rows would need updating (the API contract does not promise SKU stability).
 **Reason:** Only the identifier may be stored locally (Introduction, Product Data). In the provided data all 40 SKUs are unique and at most 11 characters.
+**Evidence:** 2026-12-02, Mohammed: ran the Product API locally and listed all products with `include_discontinued=true` — 40 products, 40 unique SKUs, 40 unique ids, no duplicate SKUs.
 
 ## DD8 — One `users` table with a role and a conditional branch
 

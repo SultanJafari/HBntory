@@ -5,7 +5,7 @@
 Final decisions are recorded in [team-questionnaire-ar.md](team-questionnaire-ar.md) and [communication.md](communication.md) at the team meeting.
 Question numbers (Q1–Q26) match the questionnaire.
 
-Legend: ✅ proposed choice — 🟡 tentative, waiting for input — ⏸️ left for team discussion (Claude's recommendation shown)
+Legend: ✅ proposed choice — ⏸️ left for team discussion (Claude's recommendation shown)
 
 ## Part A — Needed for the Task 0 architecture document
 | # | Question | Proposal | Main reason |
@@ -17,7 +17,7 @@ Legend: ✅ proposed choice — 🟡 tentative, waiting for input — ⏸️ lef
 | Q5 | Who computes "can a shopping list be satisfied" | ✅ A tool computes it in code | Exact and testable; the model only phrases the answer, so it cannot invent quantities (Task 5.4). |
 | Q6 | Number of agents | ✅ One agent with all tools | About 5–6 tools and independent questions; multiple agents add cost and complexity without a clear need. |
 | Q7 | Database | ✅ PostgreSQL in Docker | Several services (Backoffice, MCP server) access it; supports a real read-only user for the AI side. |
-| Q8 | AI provider | 🟡 Gemini free tier, pending mentors | Free for development. First ask the mentors whether Holberton provides a key/provider. Key goes in `.env`, never committed. |
+| Q8 | AI provider | ✅ Gemini (free tier) | Free for development; supports tool calling. Key goes in `.env`, never committed. |
 | Q9 | Framework | ✅ Flask for both Backoffice and AI Query Service | One framework for the whole team to learn. MCP server uses the official MCP Python SDK. |
 | Q10 | How to run the system | ✅ Docker Compose for all services | Product API already requires Docker; one command for the mentor (Task 7.3). Services may run locally during development. |
 
@@ -54,6 +54,5 @@ Legend: ✅ proposed choice — 🟡 tentative, waiting for input — ⏸️ lef
 | Q26 | GitHub workflow | ⏸️ Team (recommendation: branch → Pull Request → mandatory review → merge; no direct pushes to `main`) | Standard practice; supports Q25. |
 
 ## Open inputs to collect
-- Q8: Does Holberton provide an AI provider or API key? (Mohammed will ask the mentors.)
 - Q10: Is Docker Desktop installed for all three members?
 - Q11: Confirm `sku` and `id` are unique in the Product API sample data.

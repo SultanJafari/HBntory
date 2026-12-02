@@ -31,7 +31,7 @@ Error shape: `{ "error": "<code>", "message": "<text>" }` — e.g. `404 not_foun
 
 ## Data boundary
 The API returns catalog data only; it has no stock. All stock quantities live in our database.
-Our database stores only the product identifier (which one — `id` or `sku` — is an open design decision).
+Our database stores only the product identifier: the `sku` (decided in DD7, see [decisions/design-decisions.md](decisions/design-decisions.md)).
 
 ## Facts from the sample data (for testing, not for design assumptions)
 40 products, 1 discontinued (hidden from lists unless `include_discontinued=true`), 13 categories, 5 suppliers.
