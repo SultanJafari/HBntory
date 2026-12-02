@@ -2,6 +2,7 @@
 
 Newest first. Format: `YYYY-MM-DD — Member — what was done (evidence/link)`.
 
+- 2026-12-03 — Mohammed — Repository restructured (team decision): `Communication` branch holds `CLAUDE.md` + `docs/`; `main` holds code only; work branches start from `main`. `CLAUDE.md` updated with the two-folder setup. With Claude.
 - 2026-12-03 — Mohammed — Swapped tracks with Sultan (Mohammed: AI side — MCP server, AI Query Service, client page; Sultan: Stock). Wrote SQLAlchemy models (one file per table, timestamps on users and stock) and the table-creation script; tables created in local PostgreSQL. Team decided to share `.env` values privately (no `.env.example`). With Claude.
 - 2026-12-02 — Team (Abdullah, Sultan, Mohammed) — Decided DD15 (AI Query Service serves the client page). Claude drafted `docs/architecture.md` (with Mermaid service diagram) and `docs/mvp.md` from the recorded decisions; team review pending.
 - 2026-12-02 — Mohammed — Installed Python 3.14 (Git and Docker already installed); ran the Product API locally (`/health` ok: 40 products, 5 suppliers); verified with `include_discontinued=true` that all 40 SKUs and all 40 ids are unique (evidence for DD7). Gemini confirmed as the AI provider (DD4). With Claude.
