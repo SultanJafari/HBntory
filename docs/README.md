@@ -4,6 +4,8 @@ This folder is also the team's Obsidian vault (open `docs/` with "Open folder as
 
 | Document | Purpose |
 |---|---|
+| [Architecture](architecture.md) | Services, diagram, communication, data, AI access |
+| [MVP](mvp.md) | Mandatory scope, implementation order, optional features |
 | [Status](status.md) | Current task, blockers, next step |
 | [Plan](plan.md) | Milestones and role rotation |
 | [Meetings](meetings/) | Meeting summaries and next-day plans (Arabic) |

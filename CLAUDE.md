@@ -18,10 +18,14 @@ Team: Abdullah Almuqbali, Mohammed Alzouman, Sultan Jaafari.
 ## Answering "what did <member> do?"
 Use `docs/progress-log.md` first, then `git log --author=<name>`. Say clearly when something is not recorded.
 
+## Active task
+See `docs/status.md` ("Current task" and "Next step").
+
 ## Rules
 - The official assignment text is the source of truth. Separate explicit requirements from recommendations.
 - Respond to team members in Arabic; keep code, identifiers and repository docs in English.
-- Do not write implementation code while the active task is "0. Architecture and Planning".
+- Implementation follows `docs/mvp.md` (step order) and `docs/architecture.md`. Read the relevant decisions in `docs/decisions/` before writing code; do not contradict a recorded decision without asking the team.
+- Work on a feature branch, never directly on `main`; small commits with clear messages.
 - Do not invent Product API endpoints or fields; check the official Product API repository.
 - Never commit secrets. Use environment variables and `.env.example` placeholders.
 - Do not mark anything "Verified" without validation evidence.

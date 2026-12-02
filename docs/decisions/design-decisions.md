@@ -119,6 +119,14 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main limitation:** Cookie-based sessions require CSRF protection on every form; the session secret key must be kept in `.env`.
 **Reason:** Task 2.1 allows session or token authentication and requires a justification. Tokens (e.g. JWT) suit separate API clients but are hard to revoke before expiry, while the assignment requires that soft-deleted users cannot access the system.
 
+## DD15 — The AI Query Service serves the Client Web Interface page
+
+**Status:** Decided by the team on 2026-12-02.
+**Selected option:** The static page (HTML/CSS/JS, source in `client_web/`) is served by the AI Query Service (FastAPI) from the same address as the question endpoint.
+**Main benefit:** One container fewer and same origin for page and API, so no CORS configuration is needed.
+**Main limitation:** The public page and the AI endpoint share one container; a separate static server (e.g. nginx) would separate them further.
+**Reason:** The assignment requires the AI Query Service to be independent from the Backoffice and describes it as "the backend that serves the Client Web Interface"; it sets no rule on how the static page is delivered. Keeping the page in its own `client_web/` folder keeps the separation clear in the repository.
+
 ## DD14 — Password hashing (pending)
 
 **Status:** Pending team confirmation. Proposal (Mohammed, Claude): **Argon2id**; re-check current OWASP parameters when Task 2 starts.

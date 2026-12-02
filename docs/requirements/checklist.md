@@ -6,19 +6,19 @@ Status values: Not started / In progress / Blocked / Implemented, unverified / V
 ## Task 0 — Architecture and Planning
 | ID | Requirement | Addressed in | Evidence | Status |
 |---|---|---|---|---|
-| T0-1 | Architecture doc: which services the system includes | architecture.md | — | Not started |
-| T0-2 | Responsibility of each service | architecture.md | — | Not started |
-| T0-3 | How services communicate | architecture.md + diagram | — | Not started |
-| T0-4 | Which data is stored locally | architecture.md | — | Not started |
-| T0-5 | Which data comes from the external Product API | architecture.md, external-product-api.md | — | In progress |
-| T0-6 | How the AI agent accesses product and stock information | architecture.md | — | Not started |
+| T0-1 | Architecture doc: which services the system includes | architecture.md | — | Implemented, unverified |
+| T0-2 | Responsibility of each service | architecture.md | — | Implemented, unverified |
+| T0-3 | How services communicate | architecture.md + diagram | — | Implemented, unverified |
+| T0-4 | Which data is stored locally | architecture.md | — | Implemented, unverified |
+| T0-5 | Which data comes from the external Product API | architecture.md, external-product-api.md | — | Implemented, unverified |
+| T0-6 | How the AI agent accesses product and stock information | architecture.md | — | Implemented, unverified |
 | T0-7 | Clear enough for another team to understand | architecture.md | Peer read-through | Not started |
-| T0-8 | Decision: Backoffice REST + HTML/CSS/JS or SSR | decisions/communication.md | — | In progress |
-| T0-9 | Decision: Client Web Interface REST or WebSockets | decisions/communication.md | — | Not started |
-| T0-10 | Decision: how the AI Query Service communicates with MCP tools | decisions/communication.md | — | Not started |
-| T0-11 | Each decision states option, main benefit, main trade-off | decisions/communication.md | — | Not started |
-| T0-12 | Initial service diagram | architecture.md | — | Not started |
-| T0-13 | MVP includes all mandatory requirements; lists first / later / optional | mvp.md | — | Not started |
+| T0-8 | Decision: Backoffice REST + HTML/CSS/JS or SSR | decisions/communication.md | — | Implemented, unverified |
+| T0-9 | Decision: Client Web Interface REST or WebSockets | decisions/communication.md | — | Implemented, unverified |
+| T0-10 | Decision: how the AI Query Service communicates with MCP tools | decisions/communication.md | — | Implemented, unverified |
+| T0-11 | Each decision states option, main benefit, main trade-off | decisions/communication.md | — | Implemented, unverified |
+| T0-12 | Initial service diagram | architecture.md | — | Implemented, unverified |
+| T0-13 | MVP includes all mandatory requirements; lists first / later / optional | mvp.md | — | Implemented, unverified |
 | T0-14 | No implementation code in this task | — | — | Respected |
 
 ## Project-wide mandatory requirements (from the introduction)

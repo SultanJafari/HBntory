@@ -2,6 +2,7 @@
 
 Newest first. Format: `YYYY-MM-DD — Member — what was done (evidence/link)`.
 
+- 2026-12-02 — Team (Abdullah, Sultan, Mohammed) — Decided DD15 (AI Query Service serves the client page). Claude drafted `docs/architecture.md` (with Mermaid service diagram) and `docs/mvp.md` from the recorded decisions; team review pending.
 - 2026-12-02 — Mohammed — Installed Python 3.14 (Git and Docker already installed); ran the Product API locally (`/health` ok: 40 products, 5 suppliers); verified with `include_discontinued=true` that all 40 SKUs and all 40 ids are unique (evidence for DD7). Gemini confirmed as the AI provider (DD4). With Claude.
 - 2026-12-01 — Team — Decided Q17: session-based authentication (DD13). Q18 hashing still pending (Argon2id proposed).
 - 2026-12-01 — Team — Decided questionnaire Part B (DD7–DD12: SKU, one users table with role constraint, three tables only, idempotent seed script, two-layer validation with row lock, Product API outage behaviour). Recorded by Abdullah with Claude.
