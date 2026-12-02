@@ -27,6 +27,7 @@ Communication decisions D1–D4 were decided on 2026-12-01 (SSR, REST, Streamabl
 - Full official text (intro + tasks 0–8) saved in [requirements/assignment.md](requirements/assignment.md).
 - Task 5.3 adds a third stock-access option (controlled internal API); D4 now has three options.
 - Requirements checklist still covers intro + Task 0 only; extend it with Tasks 1–8 self-validation items.
+- Reminder (2026-12-03): `.env` values are shared privately (no `.env.example` in the repo). When writing the README (Task 7.3), list every required environment variable name without values (currently `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`).
 
 ## Next step — foundation session (team together, mob programming)
 Follow [mvp.md](mvp.md) steps 1–2 and [plan.md](plan.md) Step 1.

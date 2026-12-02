@@ -27,5 +27,5 @@ See `docs/status.md` ("Current task" and "Next step").
 - Implementation follows `docs/mvp.md` (step order) and `docs/architecture.md`. Read the relevant decisions in `docs/decisions/` before writing code; do not contradict a recorded decision without asking the team.
 - Work on a feature branch, never directly on `main`; small commits with clear messages.
 - Do not invent Product API endpoints or fields; check the official Product API repository.
-- Never commit secrets. Use environment variables and `.env.example` placeholders.
+- Never commit secrets. Configuration values (`.env`) are shared privately between team members, not stored in the repository (no `.env.example`, team decision 2026-12-03). The README must still list the required variable names without values (Task 7.3).
 - Do not mark anything "Verified" without validation evidence.

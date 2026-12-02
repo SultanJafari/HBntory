@@ -38,13 +38,14 @@ Mob programming: one screen, one person types, the others guide; switch typist r
 | Track | Owner | Database | Backend | Frontend |
 |---|---|---|---|---|
 | 1. Accounts & security: login, password hashing, sessions, role checks; then admin user management (Tasks 2, 3.2) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages |
-| 2. Stock: add / remove / consult / list, validation, no negative stock, product selection from Product API (Tasks 1.4, 3.1, 3.3) | Mohammed | `stock` table, safe atomic updates | Validation rules, Product API client (Flask) | Stock pages |
-| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini, Client Web Interface (Tasks 4, 5, 6) | Sultan | Read-only stock queries | MCP tools, agent (FastAPI) | Question page |
+| 2. Stock: add / remove / consult / list, validation, no negative stock, product selection from Product API (Tasks 1.4, 3.1, 3.3) | Sultan | `stock` table, safe atomic updates | Validation rules, Product API client (Flask) | Stock pages |
+| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini, Client Web Interface (Tasks 4, 5, 6) | Mohammed | Read-only stock queries | MCP tools, agent (FastAPI) | Question page |
 
 Dependency notes:
 - Track 1 delivers the role checks early; Track 2 uses the agreed contract until then.
 - Track 3 depends only on the Product API (already available) and the schema from Step 1.
-- Mohammed owns the Gemini API key and shares it privately with Sultan (local `.env`, never committed).
+- Track swap (2026-12-03): Mohammed and Sultan exchanged tracks — Mohammed now owns Track 3 (AI side), Sultan owns Track 2 (Stock).
+- Mohammed owns the Gemini API key (local `.env`, never committed); share it privately with anyone who needs to run the AI side.
 - If Track 1 finishes first, Abdullah takes the Client Web Interface from Track 3 (heaviest track); a stub AI endpoint lets the page be built before the real service is ready.
 
 ### Step 3 — Rules that keep shared understanding
