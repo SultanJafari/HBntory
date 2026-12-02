@@ -12,7 +12,7 @@ Roles rotate per deliverable: **Driver** (implements/drafts) → **Reviewer** (c
 | Deliverable | Area | Driver | Reviewer | Validator | Status |
 |---|---|---|---|---|---|
 | Team decisions — Part A | all | Whole team | — | — | Done (2026-12-01) |
-| Team decisions — Part E (roles, Git workflow) | all | Whole team | — | — | In progress — Git rule decided 2026-12-02 (no merge into `main` without team discussion); track split after the foundation |
+| Team decisions — Part E (roles, Git workflow) | all | Whole team | — | — | Decided 2026-12-03 — `main` = code only, `Communication` = documentation; code reaches `main` only by Pull Request approved by the other two members; track split per [implementation-plan-ar.md](implementation-plan-ar.md) |
 | Communication decision record | backend/frontend | Abdullah | Sultan | Mohammed | Implemented, unverified (awaiting review) |
 | Architecture document + service diagram | all | Sultan | Mohammed | Abdullah | Implemented, unverified — draft v1, team review pending |
 | MVP definition | all | Mohammed | Abdullah | Sultan | Implemented, unverified — draft v1, team review pending |
@@ -37,16 +37,16 @@ Mob programming: one screen, one person types, the others guide; switch typist r
 ### Step 2 — Three parallel tracks
 | Track | Owner | Database | Backend | Frontend |
 |---|---|---|---|---|
-| 1. Accounts & security: login, password hashing, sessions, role checks; then admin user management (Tasks 2, 3.2) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages |
+| 1. Accounts & security + public page: login, password hashing, sessions, role checks; admin user management; Client Web Interface (Tasks 2, 3.2, 6) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages, question page |
 | 2. Stock: add / remove / consult / list, validation, no negative stock, product selection from Product API (Tasks 1.4, 3.1, 3.3) | Sultan | `stock` table, safe atomic updates | Validation rules, Product API client (Flask) | Stock pages |
-| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini, Client Web Interface (Tasks 4, 5, 6) | Mohammed | Read-only stock queries | MCP tools, agent (FastAPI) | Question page |
+| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini (Tasks 4, 5) | Mohammed | Read-only stock queries | MCP tools, agent, `POST /api/ask` (FastAPI) | — |
 
 Dependency notes:
 - Track 1 delivers the role checks early; Track 2 uses the agreed contract until then.
 - Track 3 depends only on the Product API (already available) and the schema from Step 1.
-- Track swap (2026-12-03): Mohammed and Sultan exchanged tracks — Mohammed now owns Track 3 (AI side), Sultan owns Track 2 (Stock).
+- Track split confirmed 2026-12-03, following [implementation-plan-ar.md](implementation-plan-ar.md): Abdullah — user management + client page; Sultan — stock pages; Mohammed — MCP server + AI Query Service.
 - Mohammed owns the Gemini API key (local `.env`, never committed); share it privately with anyone who needs to run the AI side.
-- If Track 1 finishes first, Abdullah takes the Client Web Interface from Track 3 (heaviest track); a stub AI endpoint lets the page be built before the real service is ready.
+- Abdullah builds the client page against a stub of `POST /api/ask` until Mohammed's AI Query Service is ready (the page is served by the AI Query Service, DD15).
 
 ### Step 3 — Rules that keep shared understanding
 1. Every Pull Request is reviewed by a member from another track.

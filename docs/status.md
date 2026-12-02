@@ -19,8 +19,8 @@
 ## Open decisions
 Communication decisions D1–D4 were decided on 2026-12-01 (SSR, REST, Streamable HTTP, extend our own MCP server read-only); see [decisions/communication.md](decisions/communication.md).
 1. Does the foundation include a minimal Backoffice service (Flask, `/health` only) so the SQLAlchemy models and seed script have a place to run? The database is not published to the host (DD6).
-2. Track split (Q25, [plan.md](plan.md)): postponed until the foundation is done.
-3. Git workflow (Q26): decided 2026-12-02 that nobody pushes or merges into `main` without a team discussion; tracks branch from `feature/task1-foundation`. Other details (approvals, merge method) postponed until the first merge.
+2. Track split (Q25): decided 2026-12-03 per [implementation-plan-ar.md](implementation-plan-ar.md) — Abdullah user management + client page, Sultan stock pages, Mohammed MCP server + AI Query Service.
+3. Git workflow (Q26): decided 2026-12-03 — `main` holds code only; `Communication` holds `CLAUDE.md`, `docs/` and discussions; old branches deleted; work branches start from `main` and merge only by Pull Request approved by the other two members. Setup: [meetings/2026-12-03-ar.md](meetings/2026-12-03-ar.md).
 4. Q19–Q24 are decided when their task starts; see [decisions/team-questionnaire-ar.md](decisions/team-questionnaire-ar.md).
 
 ## Notes
