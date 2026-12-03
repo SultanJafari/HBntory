@@ -1,0 +1,38 @@
+# Problems to discuss
+
+Open problems found while working. Each entry: date, who found it, what happened, evidence, temporary workaround, decision needed.
+
+## P1 — Product API build from a Git URL fails on Windows (DD16)
+
+**Date:** 2026-12-03 — **Found by:** Abdullah (with Claude)
+**Status:** Open — to discuss with the team.
+
+**What happened:** On Abdullah's Windows machine, `docker compose up -d --build` fails before starting any container:
+```
+#1 [internal] load local bake definitions
+failed to evaluate path "https://github.com/hbtn-edu/hbntory-products-api.git#08497b1263a39aaddaf43a405722cbe93fc25b78": CreateFile C:\Users\Talon\Projects\HBntory\https:: The filename, directory name, or volume label syntax is incorrect.
+```
+Docker Compose (using Bake) treats the Git URL in `build:` as a local path. Setting `$env:COMPOSE_BAKE = "false"` did not change anything (Bake is still used).
+
+**Effect:** Because one build fails, no service starts, so `init_db.py` also fails with a connection timeout (the database is not running).
+
+**Temporary workaround (tested only up to starting `db`):**
+1. Start the database alone: `docker compose up -d db`, then `python init_db.py` (worked: 2 branches, `admin`, `sara`, 3 stock rows).
+2. Build the Product API image directly, then start Compose without building (not yet confirmed):
+   ```powershell
+   docker build -t hbntory-external-products-api "https://github.com/hbtn-edu/hbntory-products-api.git#08497b1263a39aaddaf43a405722cbe93fc25b78"
+   docker compose up -d --no-build
+   ```
+
+**To find out:** Does `docker compose up --build` work for Mohammed and Sultan? Compare `docker compose version` on the three machines.
+
+**Decision needed:** If it fails on Windows in general, the mentor may hit it too. Options: document the workaround in the README, or change how DD16 brings in the Product API.
+
+## P2 — Database port open on all network interfaces
+
+**Date:** 2026-12-03 — **Found by:** Abdullah (with Claude)
+**Status:** Open — to discuss with the team.
+
+**What happened:** `docker compose ps` shows the database published as `0.0.0.0:5433->5432/tcp`, so any device on the same network (for example campus Wi-Fi) can try to connect. The Product API is also published as `5001:5000` on all interfaces.
+
+**Decision needed:** Publish only on the local machine (`"127.0.0.1:5433:5432"` and `"127.0.0.1:5001:5000"`), and record that publishing the database at all is an exception to DD6 (needed so `init_db.py` can run from the host).
