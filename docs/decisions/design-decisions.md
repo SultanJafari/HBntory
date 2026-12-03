@@ -143,3 +143,14 @@ Format per decision: selected option, main benefit, main limitation, reason.
 **Main benefit:** One command runs everything for members and the mentor; the provided service stays exactly as published, and the pin guarantees everyone builds the same version.
 **Main limitation:** The first build needs internet access to GitHub; a new official version is picked up only when we change the pinned commit on purpose.
 **Reason:** The assignment provides the Product API "as a Docker container" from its repository. Copying it would duplicate code we must not change, and a manual clone beside our repository would add a setup step for every member and the mentor.
+
+## DD17 — Product MCP Server built with FastMCP 4
+
+**Status:** Decided 2026-12-03 by Mohammed (owner of the MCP server and AI Query Service track).
+**Message from Mohammed to the team (verbatim):** «محمد غير اللغه عشان مصادر fastmcp اكثر ف يقدر يتعلم عليها بالمقاطع»
+**Selected option:** The Product MCP Server uses the standalone **FastMCP 4** framework (`fastmcp`, pinned to an exact version, `fastmcp==4.1.6` at the time of writing) instead of the official SDK's `MCPServer` class directly. Transport is unchanged: Streamable HTTP on `/mcp` (D3).
+**Main benefit:** Far more tutorials, videos and examples are available for FastMCP, which makes learning faster for the track owner. FastMCP 4 is a stable release built on the official MCP Python SDK v2, so it speaks the current protocol (2026-07-28) and still negotiates with older clients.
+**Main limitation:** One more dependency on top of the official SDK; FastMCP follows the newest protocol quickly, so the version must be pinned exactly; many online tutorials target FastMCP 2.x/3.x, so code must be checked against the FastMCP 4 documentation.
+**Effect on other tracks:** None. Only the AI Query Service (same owner) talks to the MCP server; the Backoffice (Abdullah, Sultan) and the client page (Abdullah) do not use MCP. The MCP tools and the `POST /api/ask` contract are unchanged.
+**Verified (2026-12-03, primary sources):** PyPI lists `fastmcp` 4.1.6 as the latest release; FastMCP's release notes state that FastMCP 4 is stable and built on MCP SDK v2; FastMCP's release policy recommends pinning exact versions.
+**References:** https://pypi.org/project/fastmcp/ — https://gofastmcp.com/docs/updates — https://gofastmcp.com/development/releases

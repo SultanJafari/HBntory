@@ -18,7 +18,7 @@ Legend: ✅ proposed choice — ⏸️ left for team discussion (Claude's recomm
 | Q6 | Number of agents | ✅ One agent with all tools | About 5–6 tools and independent questions; multiple agents add cost and complexity without a clear need. |
 | Q7 | Database | ✅ PostgreSQL in Docker | Several services (Backoffice, MCP server) access it; supports a real read-only user for the AI side. |
 | Q8 | AI provider | ✅ Gemini (free tier) | Free for development; supports tool calling. Key goes in `.env`, never committed. |
-| Q9 | Framework | ✅ Flask for both Backoffice and AI Query Service | One framework for the whole team to learn. MCP server uses the official MCP Python SDK. |
+| Q9 | Framework | ✅ Flask for both Backoffice and AI Query Service | One framework for the whole team to learn. MCP server: official MCP Python SDK at first; changed to FastMCP 4 on 2026-12-03 (DD17). |
 | Q10 | How to run the system | ✅ Docker Compose for all services | Product API already requires Docker; one command for the mentor (Task 7.3). Services may run locally during development. |
 
 ## Part B — Before Task 1 (database)

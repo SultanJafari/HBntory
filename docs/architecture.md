@@ -47,7 +47,7 @@ Internal only: Product MCP Server, PostgreSQL.
 | 1 | External Product API | Provided Docker container | Read-only product catalog: list, search, details by id or SKU | Store or return stock |
 | 2 | PostgreSQL | Docker container | Stores `users`, `branches`, `stock` (branch, SKU, quantity) | Store product names, descriptions, prices, images or metadata |
 | 3 | Backoffice | Python, Flask, Jinja2 (SSR), SQLAlchemy | Login (sessions); admin: list/create/modify/soft-delete users, change password and branch; employee: add/remove/consult/list stock of own branch; shows product details from the Product API | Let the admin manage stock; let an employee touch another branch |
-| 4 | Product MCP Server | Python, official MCP SDK | Exposes tools to the agent: list products, product details (via Product API); stock by product, stock by branch, shopping-list check (read-only DB) | Modify data; expose users or credentials; accept free-form SQL |
+| 4 | Product MCP Server | Python, FastMCP 4 (on the official MCP SDK v2; DD17) | Exposes tools to the agent: list products, product details (via Product API); stock by product, stock by branch, shopping-list check (read-only DB) | Modify data; expose users or credentials; accept free-form SQL |
 | 5 | AI Query Service | Python, FastAPI | Receives a question (REST), runs one agent with Gemini and the MCP tools, returns a grounded answer, logs every tool call; serves the client page | Access the database directly; remember previous questions |
 | 6 | Client Web Interface | HTML/CSS/JS (`client_web/`) | Text input, submit button, answer area, loading message, clear error message | Require login |
 

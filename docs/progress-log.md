@@ -2,6 +2,7 @@
 
 Newest first. Format: `YYYY-MM-DD — Member — what was done (evidence/link)`.
 
+- 2026-12-03 — Mohammed — Switched the Product MCP Server to FastMCP 4 (DD17); message to the team: «محمد غير اللغه عشان مصادر fastmcp اكثر ف يقدر يتعلم عليها بالمقاطع». No effect on other tracks. Updated architecture.md, implementation-plan-ar.md (M2) and mohammed-proposals.md. With Claude.
 - 2026-12-03 — Mohammed — Foundation merged into `main` (PR #1); old branches deleted; restored Abdullah's `implementation-plan-ar.md` (commit 2ab8e93) into `Communication`; team follows it: track split aligned in plan.md, status.md and the 2026-12-03 note. With Claude.
 - 2026-12-03 — Mohammed — Repository restructured (team decision): `Communication` branch holds `CLAUDE.md` + `docs/`; `main` holds code only; work branches start from `main`. `CLAUDE.md` updated with the two-folder setup. With Claude.
 - 2026-12-03 — Mohammed — Swapped tracks with Sultan (Mohammed: AI side — MCP server, AI Query Service, client page; Sultan: Stock). Wrote SQLAlchemy models (one file per table, timestamps on users and stock) and the table-creation script; tables created in local PostgreSQL. Team decided to share `.env` values privately (no `.env.example`). With Claude.

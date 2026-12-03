@@ -77,7 +77,7 @@ git checkout -b feature/<اسمك>
 | # | المهمة | انتهى عندما |
 |---|---|---|
 | M1 | **AI service بسيط مع رد مؤقت أولاً:** FastAPI، و`/health`، والـ endpoint حسب العقد، ويقدّم `client_web/` (DD15)، على `127.0.0.1:8080`. **ارفعه بسرعة**، لأن عبدالله يحتاجه في A8 | الصفحة تفتح؛ الـ endpoint يرد ردّاً ثابتاً |
-| M2 | هيكل MCP server: `MCPServer` (مكتبة `mcp` 2.x)، وStreamable HTTP على `/mcp`، و`/health`، وفي الـ compose غير منشور | `healthy` |
+| M2 | هيكل MCP server: **FastMCP 4** (`fastmcp==4.1.6`، DD17، تعديل 2026-12-03 بدل `MCPServer`)، وStreamable HTTP على `/mcp`، و`/health`، وفي الـ compose غير منشور | `healthy` |
 | M3 | أداتا المنتجات ⏸️ (Q20، الاقتراح: `list_products` و`get_product_details`) مع أخطاء واضحة: غير موجود، API متوقف، timeout | كل حالة مجرَّبة |
 | M4 | أدوات المخزون (قراءة فقط): `list_branches` و`get_stock_by_product` و`get_stock_by_branch`؛ استعلامات ثابتة بمعاملات | الأرقام تطابق قاعدة البيانات |
 | M5 | `check_shopping_list`: الحساب في الكود (DD1)، مع النقص في كل فرع | حالة كافية وحالة ناقصة مجرَّبتان |
