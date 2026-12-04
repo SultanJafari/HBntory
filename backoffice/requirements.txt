@@ -2,3 +2,4 @@ sqlalchemy
 psycopg[binary]
 argon2-cffi
 python-dotenv
+flask 
