@@ -1,8 +1,16 @@
-from flask import Blueprint
+from flask import Blueprint, render_template, request 
 
 auth = Blueprint("auth", __name__)
 
 
-@auth.route("/login")
+@auth.route("/login", methods=['POST', 'GET'] )
 def login():
-    return "login page (coming soon)"
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+        return f"Got username: {username}"
+
+    
+    return render_template("auth/login.html")
+
+
