@@ -35,5 +35,6 @@ Communication decisions D1–D4 were decided on 2026-12-01 (SSR, REST, Streamabl
 Foundation status (MVP steps 1–2):
 1. **Docker base:** done — PostgreSQL + Product API (DD16) with health checks. Still open: read-only MCP database account. (`.env.example` dropped: values shared privately.)
 2. **Data foundation (Task 1):** SQLAlchemy models (one file per table) and idempotent `init_db.py` done, waiting for review in the first Pull Request to `main`. Still open: schema documentation, stock validation with row lock (Stock track).
+2b. **Backoffice skeleton (F3):** Abdullah, on `feature/auth-core` (PR to `main` for review): `create_app()` + `/health`, `auth` blueprint, `base.html`, login form. Still open: Dockerfile + compose service on `127.0.0.1:8000`, DB session per request, config from env, `admin/` and `stock/` blueprints.
 3. **Contracts:** Abdullah and Sultan agree on `current_user` and the role decorators before the tracks start.
 4. Team read-through of architecture.md and mvp.md (T0-7) → mark Task 0 Verified.

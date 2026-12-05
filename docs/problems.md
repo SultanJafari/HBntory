@@ -16,9 +16,9 @@ Docker Compose (using Bake) treats the Git URL in `build:` as a local path. Sett
 
 **Effect:** Because one build fails, no service starts, so `init_db.py` also fails with a connection timeout (the database is not running).
 
-**Temporary workaround (tested only up to starting `db`):**
+**Temporary workaround (works):**
 1. Start the database alone: `docker compose up -d db`, then `python init_db.py` (worked: 2 branches, `admin`, `sara`, 3 stock rows).
-2. Build the Product API image directly, then start Compose without building (not yet confirmed):
+2. Build the Product API image directly, then start Compose without building (**confirmed on Abdullah's machine, 2026-12-03:** `curl.exe http://localhost:5001/health` returned `{"status": "ok", "products": 40, "suppliers": 5}`):
    ```powershell
    docker build -t hbntory-external-products-api "https://github.com/hbtn-edu/hbntory-products-api.git#08497b1263a39aaddaf43a405722cbe93fc25b78"
    docker compose up -d --no-build
@@ -36,3 +36,14 @@ Docker Compose (using Bake) treats the Git URL in `build:` as a local path. Sett
 **What happened:** `docker compose ps` shows the database published as `0.0.0.0:5433->5432/tcp`, so any device on the same network (for example campus Wi-Fi) can try to connect. The Product API is also published as `5001:5000` on all interfaces.
 
 **Decision needed:** Publish only on the local machine (`"127.0.0.1:5433:5432"` and `"127.0.0.1:5001:5000"`), and record that publishing the database at all is an exception to DD6 (needed so `init_db.py` can run from the host).
+
+## P3 — Windows blocks `flask.exe` from the virtual environment
+
+**Date:** 2026-12-04 — **Found by:** Abdullah (with Claude)
+**Status:** Workaround found.
+
+**What happened:** `flask --app app run` fails with "An Application Control policy has blocked this file" (Windows Smart App Control / Application Control blocks the unsigned `flask.exe` launcher in `.venv\Scripts`).
+
+**Workaround:** run Flask through Python, which is allowed: `python -m flask --app app run --port 8000 --debug`. Same for pip: `python -m pip install -r requirements.txt`.
+
+**Decision needed:** Use the `python -m ...` form in the README (Task 7.3) so it works on any Windows machine, including the mentor's.

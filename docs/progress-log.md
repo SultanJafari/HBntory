@@ -2,6 +2,8 @@
 
 Newest first. Format: `YYYY-MM-DD — Member — what was done (evidence/link)`.
 
+- 2026-12-05 — Abdullah — Backoffice skeleton (F3, first part) on `feature/auth-core`: `create_app()` with `/health`; `auth` blueprint with `/login` (GET shows the form, POST reads username/password, no DB check yet); `templates/base.html` + `templates/auth/login.html`; `flask` added to `requirements.txt`. Tested manually (`/health` ok, `/login` form, POST returns the username). Pull Request to `main` for review (merge later, after team approval). Found P3 (Windows blocks `flask.exe`). With Claude.
+- 2026-12-03 — Abdullah — Started the accounts track on `feature/auth-core`: added `hash_password` / `verify_password` (Argon2id) in `backoffice/services/security.py` (first part of F5); tested manually (correct password → True, wrong → False). Took F3 (Flask skeleton) after Sultan agreed. With Claude.
 - 2026-12-03 — Mohammed — Switched the Product MCP Server to FastMCP 4 (DD17); message to the team: «محمد غير اللغه عشان مصادر fastmcp اكثر ف يقدر يتعلم عليها بالمقاطع». No effect on other tracks. Updated architecture.md, implementation-plan-ar.md (M2) and mohammed-proposals.md. With Claude.
 - 2026-12-03 — Mohammed — Foundation merged into `main` (PR #1); old branches deleted; restored Abdullah's `implementation-plan-ar.md` (commit 2ab8e93) into `Communication`; team follows it: track split aligned in plan.md, status.md and the 2026-12-03 note. With Claude.
 - 2026-12-03 — Mohammed — Repository restructured (team decision): `Communication` branch holds `CLAUDE.md` + `docs/`; `main` holds code only; work branches start from `main`. `CLAUDE.md` updated with the two-folder setup. With Claude.
