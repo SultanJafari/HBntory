@@ -1,0 +1,5 @@
+fastapi==0.165.1
+uvicorn==0.55.0
+google-genai==3.7.0
+fastmcp==4.2.6
+python-dotenv

@@ -36,7 +36,7 @@ def get_product_details(sku: str) -> dict:
     return fields(product)
 
 @mcp.tool
-def list_product(query: str | None = None, category: str | None = None, min_price: float | None = None, max_price: float | None = None) -> list[dict]:
+def list_products(query: str | None = None, category: str | None = None, min_price: float | None = None, max_price: float | None = None) -> list[dict]:
     """List or search products from the catalog. Discontinued products are not included.
     Returns an empty list when nothing matches. This tool has no stock quantities.
     
