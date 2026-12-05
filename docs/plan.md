@@ -37,16 +37,16 @@ Mob programming: one screen, one person types, the others guide; switch typist r
 ### Step 2 — Three parallel tracks
 | Track | Owner | Database | Backend | Frontend |
 |---|---|---|---|---|
-| 1. Accounts & security + public page: login, password hashing, sessions, role checks; admin user management; Client Web Interface (Tasks 2, 3.2, 6) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages, question page |
+| 1. Accounts & security: login, password hashing, sessions, role checks; admin user management (Tasks 2, 3.2) | Abdullah | `users` table, password hash, soft delete | Authentication, authorization decorators, admin logic (Flask) | Login page, admin pages |
 | 2. Stock: add / remove / consult / list, validation, no negative stock, product selection from Product API (Tasks 1.4, 3.1, 3.3) | Sultan | `stock` table, safe atomic updates | Validation rules, Product API client (Flask) | Stock pages |
-| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini (Tasks 4, 5) | Mohammed | Read-only stock queries | MCP tools, agent, `POST /api/ask` (FastAPI) | — |
+| 3. AI side: Product MCP Server (product, stock, shopping-list tools), AI Query Service with Gemini, Client Web Interface (Tasks 4, 5, 6) | Mohammed | Read-only stock queries | MCP tools, agent, `POST /api/ask` (FastAPI) | Question page |
 
 Dependency notes:
 - Track 1 delivers the role checks early; Track 2 uses the agreed contract until then.
 - Track 3 depends only on the Product API (already available) and the schema from Step 1.
 - Track split confirmed 2026-12-03, following [implementation-plan-ar.md](implementation-plan-ar.md): Abdullah — user management + client page; Sultan — stock pages; Mohammed — MCP server + AI Query Service.
 - Mohammed owns the Gemini API key (local `.env`, never committed); share it privately with anyone who needs to run the AI side.
-- Abdullah builds the client page against a stub of `POST /api/ask` until Mohammed's AI Query Service is ready (the page is served by the AI Query Service, DD15).
+- Updated 2026-12-05 (agreed by Abdullah and Mohammed): Mohammed builds the client page (served by the AI Query Service, DD15); Abdullah keeps login and user management.
 
 ### Step 3 — Rules that keep shared understanding
 1. Every Pull Request is reviewed by a member from another track.
