@@ -4,21 +4,11 @@ from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 import psycopg
 from dotenv import load_dotenv
-from psycopg.rows import dict_row
 
 load_dotenv()
 
 API_URL = os.environ.get("PRODUCT_API_URL", "http://localhost:5001")
 TIMEOUT_SECONDS = 5
-
-DB_SETTINGS = {
-    "host": os.environ.get("DB_HOST", "localhost"),
-    "port": int(os.environ.get("DB_PORT", "5433")),
-    "dbname": os.environ["POSTGRES_DB"],
-    "user": "mcp_reader",
-    "password": os.environ["MCP_DB_PASSWORD"],
-    "connect_timeout": TIMEOUT_SECONDS,
-}
 
 mcp = FastMCP("hbntory")
 
@@ -32,11 +22,18 @@ def fields(product):
 
 def run_query(sql, params=()):
     try:
-        with psycopg.connect(**DB_SETTINGS, row_factory=dict_row) as conn:
-            return conn.execute(sql, params).fetchall()
-    except Exception:
+        with psycopg.connect(host=os.environ.get("DB_HOST", "localhost"), port=int(os.environ.get("DB_PORT", "5433")),
+            dbname=os.environ["POSTGRES_DB"], user="mcp_reader", password=os.environ["MCP_DB_PASSWORD"], connect_timeout=TIMEOUT_SECONDS
+            ) as conn: # connecting to DB
+                cursor = conn.execute(sql, params)
+                columns = [column.name for column in cursor.description] # -> ["branch", "quantity"]
+                rows = cursor.fetchall() # -> [("Jezan", 7), ("Riyadh", 3)]
+    except psycopg.OperationalError:
         raise ToolError("The stock database is unavailable right now. Try again later.")
-
+    result = []
+    for row in rows:
+        result.append(dict(zip(columns, row))) # -> zip(["branch", "quantity"], ("Jezan", 7)) -> ("branch", "Jezan") and ("quantity", 7) with dict -> {"branch": "Jezan", "quantity": 7}
+    return result # -> [{"branch": "Jezan", "quantity": 7}, {"branch": "Riyadh", "quantity": 3}]
 
 
 @mcp.tool
@@ -104,7 +101,7 @@ def get_stock_by_product(sku: str) -> list[dict]:
     Args:
         sku: The product SKU, for example HB-MON-2102
     """
-    return run_query("""SELECT branch.name as branch, stock.quantity FROM stock JOIN branches ON branch.id = stock.branch_id
+    return run_query("""SELECT branches.name AS branch, stock.quantity FROM stock JOIN branches ON branches.id = stock.branch_id
                         WHERE stock.product_sku = %s
                         ORDER BY branches.name""", (sku,))
 
@@ -121,7 +118,9 @@ def get_stock_by_branch(branch: str) -> list[dict]:
     if not found:
         raise ToolError(f"Branch {branch} was not found. use list_branches to see all branches.")
     return run_query("""SELECT product_sku AS sku, quantity FROM stock
-                        WHERE branch_id = %S 
+                        WHERE branch_id = %s
                         ORDER BY product_sku""", (found[0]["id"],))
+
+                        
 if __name__ == "__main__":
     mcp.run(transport="http", host="127.0.0.1", port=8001)
