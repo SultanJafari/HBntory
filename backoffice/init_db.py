@@ -1,6 +1,6 @@
 import os
 from argon2 import PasswordHasher
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 from db import engine
 from models import Base, Branch, Stock, User
@@ -30,6 +30,15 @@ def create_stock_if_missing(session, branch, sku, quantity):
         session.add(Stock(branch=branch, product_sku=sku, quantity=quantity))
         print("Created stock: ", branch.name, sku, quantity)
 
+def create_mcp_reader(session, password):
+    exists = session.scalar(text("SELECT 1 FROM pg_roles WHERE rolname = 'mcp_reader'"))
+    if exists is None:
+        create_sql = session.scalar(text("SELECT format('CREATE ROLE mcp_reader LOGIN PASSWORD %L', CAST(:password AS text))"), {"password": password})
+        session.connection().exec_driver_sql(create_sql)
+        print("Created database role: mcp_reader")
+    session.execute(text("GRANT SELECT ON branches, stock TO mcp_reader"))
+    session.execute(text("ALTER ROLE mcp_reader SET default_transaction_read_only = on"))
+
 with Session(engine) as session:
     Base.metadata.create_all(engine)
     riyadh = get_or_create_branch(session, "Riyadh")
@@ -42,5 +51,6 @@ with Session(engine) as session:
     create_stock_if_missing(session, riyadh, "HB-MON-2101", 5)
     create_stock_if_missing(session, jezan, "HB-MON-2102", 7)
 
+    create_mcp_reader(session, os.environ["MCP_DB_PASSWORD"])
     session.commit()
     print("init done")
