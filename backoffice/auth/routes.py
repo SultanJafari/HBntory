@@ -1,16 +1,19 @@
-from flask import Blueprint, redirect, render_template, request, session, url_for
+from flask import Blueprint, g, redirect, render_template, request, session, url_for
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from db import engine
 from models import User
 from services.security import verify_password
+from auth.guards import login_required
 
 auth = Blueprint("auth", __name__)
 
 
 @auth.route("/login", methods=["GET", "POST"])
 def login():
+    if g.current_user:
+        return redirect(url_for("auth.home"))
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
@@ -34,5 +37,6 @@ def logout():
 
 
 @auth.route("/")
+@login_required 
 def home():
     return render_template("home.html")

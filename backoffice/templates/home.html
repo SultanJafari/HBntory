@@ -2,5 +2,7 @@
 
 {% block content %}
     <h1>Home</h1>
-    <p>Logged in as user {{ session.get("user_id") }}</p>
-{% endblock %}
+  <p>Logged in as {{ g.current_user.username }} ({{ g.current_user.role }})</p>
+  {% if g.current_user.branch %}
+    <p>Branch: {{ g.current_user.branch.name }}</p>
+  {% endif %}{% endblock %}

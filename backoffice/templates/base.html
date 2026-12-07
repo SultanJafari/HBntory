@@ -5,7 +5,7 @@
 </head>
 <body>
   <header>HBNTORY Backoffice</header>
-  {% if session.get ("user_id") %}
+  {% if g.current_user %}
    <form method="post" action="{{ url_for('auth.logout')}}"> 
    <button type="submit">logout</button>
 </form>
