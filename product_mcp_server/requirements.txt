@@ -1,2 +1,4 @@
 fastmcp==4.2.6
 requests
+psycopg[binary]==3.3.9
+python-dotenv
