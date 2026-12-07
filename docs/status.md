@@ -2,7 +2,7 @@
 
 **Current task:** 1. Database Design and Backoffice Foundation — Starting (MVP steps 1–2)
 **Previous task:** 0. Architecture and Planning — all four deliverables drafted (Implemented, unverified; team read-through pending)
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-07
 
 ## Task 0 deliverables
 | Deliverable | Status |
@@ -27,7 +27,7 @@ Communication decisions D1–D4 were decided on 2026-12-01 (SSR, REST, Streamabl
 - Full official text (intro + tasks 0–8) saved in [requirements/assignment.md](requirements/assignment.md).
 - Task 5.3 adds a third stock-access option (controlled internal API); D4 now has three options.
 - Requirements checklist still covers intro + Task 0 only; extend it with Tasks 1–8 self-validation items.
-- Reminder (2026-12-03): `.env` values are shared privately (no `.env.example` in the repo). When writing the README (Task 7.3), list every required environment variable name without values (currently `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `ADMIN_PASSWORD`, `USER_1_PASSWORD`, `GEMINI_API_KEY`; optional with defaults: `PRODUCT_API_URL`, `MCP_SERVER_URL`, `GEMINI_MODEL`).
+- Reminder (2026-12-03): `.env` values are shared privately (no `.env.example` in the repo). When writing the README (Task 7.3), list every required environment variable name without values (currently `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `ADMIN_PASSWORD`, `USER_1_PASSWORD`, `GEMINI_API_KEY`, `MCP_DB_PASSWORD`; optional with defaults: `PRODUCT_API_URL`, `MCP_SERVER_URL`, `GEMINI_MODEL` (default `gemini-3.8-flash`), `DB_HOST` (default `localhost`), `DB_PORT` (default `5433`)).
 
 ## Next step
 **Read first:** [meetings/2026-12-03-ar.md](meetings/2026-12-03-ar.md) — new repository layout (`main` = code, `Communication` = docs), two-folder setup, and the `main` rule (Pull Request approved by the other two members).
@@ -39,4 +39,4 @@ Foundation status (MVP steps 1–2):
 3. **Contracts:** Abdullah and Sultan agree on `current_user` and the role decorators before the tracks start.
 4. Team read-through of architecture.md and mvp.md (T0-7) → mark Task 0 Verified.
 
-Mohammed track (`feature/mcp-server`, not merged yet): M1, M3, M7 done and tested manually; M9 partly (tool-call logging). Next: stock tools M4 (needs a read-only database account — team agreement first, touches the shared docker-compose), `check_shopping_list` M5, client page (Q23 chat or search box still open), M8 instructions (answer only from tool data), M9 clearer error messages (Gemini vs MCP), Docker setup (MCP must listen on `0.0.0.0` inside its container, not published).
+Mohammed track (`feature/mcp-server`, not merged yet): M1, M3, M4, M7 done and tested manually; M9 partly (tool-call logging). To do: inform the team that `init_db.py` now creates `mcp_reader` and needs `MCP_DB_PASSWORD` in `.env`. Next: `check_shopping_list` M5, client page (Q23 chat or search box still open), M8 instructions (answer only from tool data, copy descriptions as-is, out-of-scope reply), M9 clearer error messages (Gemini vs MCP), Docker setup M2 (MCP must listen on `0.0.0.0` inside its container, not published).

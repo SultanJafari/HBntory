@@ -5,7 +5,14 @@ Open problems found while working. Each entry: date, who found it, what happened
 ## P1 — Product API build from a Git URL fails on Windows (DD16)
 
 **Date:** 2026-12-03 — **Found by:** Abdullah (with Claude)
-**Status:** Open — to discuss with the team.
+**Status:** Resolved 2026-12-07 (Mohammed, with Claude) — pending confirmation on Abdullah's machine.
+
+**Cause:** an old Docker Compose version. Same project, same command:
+- v5.1.4: fails with the error below.
+- v5.6.0 and v5.8.1: build the Product API from the Git URL successfully.
+
+**Fix:** update Docker Desktop. No change to `docker-compose.yml` or DD16.
+**README (Task 7.3):** state "Docker Compose v5.6.0 or newer".
 
 **What happened:** On Abdullah's Windows machine, `docker compose up -d --build` fails before starting any container:
 ```
