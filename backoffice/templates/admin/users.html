@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Users</h1>
+  <p><a href="{{ url_for('admin.create_user') }}">New user</a></p>
+  <table border="1">
+    <tr><th>Username</th><th>Role</th><th>Branch</th><th>Status</th></tr>
+    {% for user in users %}
+      <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.branch.name if user.branch else "-" }}</td>
+        <td>{{ "Deleted" if user.is_deleted else "Active" }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

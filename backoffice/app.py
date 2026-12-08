@@ -17,6 +17,8 @@ def create_app():
 
     from auth.routes import auth as auth_bp
     app.register_blueprint(auth_bp)
+    from admin.routes import admin as admin_bp
+    app.register_blueprint(admin_bp)
     from auth.guards import load_current_user
     app.before_request(load_current_user)
 
