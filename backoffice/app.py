@@ -2,12 +2,14 @@ from flask import Flask
 import os 
 from dotenv import load_dotenv
 load_dotenv()
+from flask_wtf.csrf import CSRFProtect
 
 
 
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+    CSRFProtect(app)
 
     @app.route("/health")
     def health():
