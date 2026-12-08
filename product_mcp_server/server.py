@@ -103,7 +103,7 @@ def get_stock_by_product(sku: str) -> list[dict]:
     """
     return run_query("""SELECT branches.name AS branch, stock.quantity FROM stock JOIN branches ON branches.id = stock.branch_id
                         WHERE stock.product_sku = %s
-                        ORDER BY branches.name""", (sku,))
+                        ORDER BY branches.name""", (sku.strip().upper(),))
 
 @mcp.tool
 def get_stock_by_branch(branch: str) -> list[dict]:
@@ -123,4 +123,4 @@ def get_stock_by_branch(branch: str) -> list[dict]:
 
                         
 if __name__ == "__main__":
-    mcp.run(transport="http", host="127.0.0.1", port=8001)
+    mcp.run(transport="http", host=os.environ.get("MCP_HOST", "127.0.0.1"), port=8001)

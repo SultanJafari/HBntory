@@ -26,6 +26,44 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-  
+  product-mcp-server:
+    build: ./product_mcp_server
+    environment:
+      MCP_HOST: "0.0.0.0"
+      PRODUCT_API_URL: "http://external-products-api:5000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      MCP_DB_PASSWORD: ${MCP_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+      external-products-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), 2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  ai-service:
+    build: ./ai_service
+    environment:
+      MCP_SERVER_URL: "http://product-mcp-server:8001/mcp"
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./client_web:/client_web:ro
+    depends_on:
+      product-mcp-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 volumes:
   pgdata:
