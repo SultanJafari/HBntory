@@ -1,4 +1,4 @@
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
@@ -57,3 +57,45 @@ def create_user():
             return render_template("admin/user_form.html", branches=branches, error=error)
 
     return render_template("admin/user_form.html", branches=branches)
+
+def get_common_user(db_session, user_id):
+    user = db_session.get(User, user_id)
+    if user is None or user.role != "user" or user.is_deleted:
+        abort(404)
+    return user
+
+
+@admin.route("/users/<int:user_id>/edit", methods=["GET", "POST"])
+@role_required("admin")
+def edit_user(user_id):
+    with Session(engine) as db_session:
+        user = get_common_user(db_session, user_id)
+        branches = db_session.scalars(select(Branch).order_by(Branch.name)).all()
+
+        if request.method == "POST":
+            new_password = request.form.get("password", "")
+            branch_id = request.form.get("branch_id", "")
+
+            if not branch_id.isdigit() or db_session.get(Branch, int(branch_id)) is None:
+                return render_template("admin/user_edit.html", user=user,
+                                       branches=branches, error="Choose a valid branch")
+
+            user.branch_id = int(branch_id)
+            if new_password:
+                user.password_hash = hash_password(new_password)
+            db_session.commit()
+            flash(f"User {user.username} updated")
+            return redirect(url_for("admin.list_users"))
+
+        return render_template("admin/user_edit.html", user=user, branches=branches)
+
+
+@admin.route("/users/<int:user_id>/delete", methods=["POST"])
+@role_required("admin")
+def delete_user(user_id):
+    with Session(engine) as db_session:
+        user = get_common_user(db_session, user_id)
+        user.is_deleted = True
+        db_session.commit()
+        flash(f"User {user.username} deleted")
+    return redirect(url_for("admin.list_users"))
