@@ -2,7 +2,7 @@
 
 **Current task:** 1. Database Design and Backoffice Foundation — Starting (MVP steps 1–2)
 **Previous task:** 0. Architecture and Planning — all four deliverables drafted (Implemented, unverified; team read-through pending)
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 
 ## Task 0 deliverables
 | Deliverable | Status |
@@ -21,7 +21,7 @@ Communication decisions D1–D4 were decided on 2026-12-01 (SSR, REST, Streamabl
 1. Does the foundation include a minimal Backoffice service (Flask, `/health` only) so the SQLAlchemy models and seed script have a place to run? The database is not published to the host (DD6).
 2. Track split (Q25): decided 2026-12-03 per [implementation-plan-ar.md](implementation-plan-ar.md) — Abdullah user management + client page, Sultan stock pages, Mohammed MCP server + AI Query Service. Updated 2026-12-05 (agreed by Abdullah and Mohammed): the public client page moves to Mohammed; Abdullah keeps login and user management.
 3. Git workflow (Q26): decided 2026-12-03 — `main` holds code only; `Communication` holds `CLAUDE.md`, `docs/` and discussions; old branches deleted; work branches start from `main` and merge only by Pull Request approved by the other two members. Setup: [meetings/2026-12-03-ar.md](meetings/2026-12-03-ar.md).
-4. Q19–Q24 are decided when their task starts; see [decisions/team-questionnaire-ar.md](decisions/team-questionnaire-ar.md).
+4. Q19–Q24 are decided when their task starts; see [decisions/team-questionnaire-ar.md](decisions/team-questionnaire-ar.md). Q23 decided 2026-12-09 (Mohammed, client page owner): search box, because each question is answered on its own.
 
 ## Notes
 - Full official text (intro + tasks 0–8) saved in [requirements/assignment.md](requirements/assignment.md).
@@ -40,4 +40,4 @@ Foundation status (MVP steps 1–2):
 3. **Contracts:** Abdullah and Sultan agree on `current_user` and the role decorators before the tracks start.
 4. Team read-through of architecture.md and mvp.md (T0-7) → mark Task 0 Verified.
 
-Mohammed track (`feature/mcp-server`, not merged yet): M1, M2, M3, M4, M5, M7 done and tested; M9 partly (tool-call logging). To do: inform the team that `init_db.py` now creates `mcp_reader` and needs `MCP_DB_PASSWORD` in `.env`. Before delivery: remove the MCP port from `docker-compose.yml` (DD5). Next: M8 instructions (answer only from tool data, copy descriptions as-is, out-of-scope reply, plain text or Markdown), M9 clearer errors (Gemini busy vs data unavailable; MCP logs the original error), client page (Q23 chat or search box), M6 and M10 docs.
+Mohammed track (`feature/mcp-server`, not merged yet): M1–M8, M10 and the client page (A6–A8) done and tested; M9 partly (tool-call logging, Gemini 503 message); automated tests for the shopping-list logic. Before merge: remove the MCP port from `docker-compose.yml` or record an exception to DD5; inform the team that `init_db.py` creates `mcp_reader` and needs `MCP_DB_PASSWORD` in `.env`; open the Pull Request. Optional: M9 extras (quota 429 message, tool result in the log, MCP logs the original error), example questions on the client page.
