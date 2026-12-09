@@ -4,3 +4,4 @@ argon2-cffi
 python-dotenv
 flask 
 flask-wtf
+gunicorn
