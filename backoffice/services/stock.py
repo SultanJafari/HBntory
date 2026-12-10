@@ -17,7 +17,6 @@ class InsufficientStock(Exception):
 
 
 def check_quantity(quantity):
-    # True/False count as ints in Python, so reject bool explicitly
     if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity <= 0:
         raise InvalidQuantity("Quantity must be a positive whole number")
 
@@ -30,7 +29,7 @@ def check_branch(session, branch_id):
 def find_row(session, branch_id, sku, lock=False):
     query = select(Stock).where(Stock.branch_id == branch_id, Stock.product_sku == sku)
     if lock:
-        query = query.with_for_update()  # other transactions wait for this row
+        query = query.with_for_update()
     return session.scalar(query)
 
 
@@ -38,8 +37,7 @@ def add_stock(session, branch_id, sku, quantity, lookup=get_product):
     check_quantity(quantity)
     check_branch(session, branch_id)
 
-    sku = lookup(sku)["sku"]  # use the official SKU even if an id was typed
-
+    sku = lookup(sku)["sku"]
     row = find_row(session, branch_id, sku, lock=True)
     if row is None:
         row = Stock(branch_id=branch_id, product_sku=sku, quantity=0)

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Stock: {{ branch.name }}</h1>
+
+  <form method="get" action="{{ url_for('stock.query_stock') }}">
+    <input name="sku" placeholder="SKU to look up" required>
+    <button type="submit">Check quantity</button>
+  </form>
+
+  <form method="post" action="{{ url_for('stock.add_to_stock') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="sku" placeholder="SKU, e.g. HB-MON-2101" required>
+    <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+    <button type="submit">Add stock</button>
+  </form>
+
+  <form method="post" action="{{ url_for('stock.remove_from_stock') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="sku" placeholder="SKU" required>
+    <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+    <button type="submit">Remove stock</button>
+  </form>
+
+  {% if items %}
+    <table>
+      <tr><th>SKU</th><th>Product</th><th>Quantity</th></tr>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No stock in this branch.</p>
+  {% endif %}
+{% endblock %}

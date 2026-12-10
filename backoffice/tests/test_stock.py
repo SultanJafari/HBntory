@@ -86,7 +86,6 @@ def test_add_refused_when_product_api_down(session, branches):
 def test_remove_and_view_work_when_product_api_down(session, branches):
     riyadh, _ = branches
     stock.add_stock(session, riyadh.id, SKU, 5, lookup=fake_lookup)
-    # remove_stock and the read functions never call the Product API
     stock.remove_stock(session, riyadh.id, SKU, 1)
     assert stock.get_quantity(session, riyadh.id, SKU) == 4
     assert [r.product_sku for r in stock.list_branch_stock(session, riyadh.id)] == [SKU]
