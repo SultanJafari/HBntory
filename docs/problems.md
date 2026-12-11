@@ -5,7 +5,7 @@ Open problems found while working. Each entry: date, who found it, what happened
 ## P1 — Product API build from a Git URL fails on Windows (DD16)
 
 **Date:** 2026-12-03 — **Found by:** Abdullah (with Claude)
-**Status:** Resolved 2026-12-07 (Mohammed, with Claude) — pending confirmation on Abdullah's machine.
+**Status:** Resolved 2026-12-07 (Mohammed, with Claude); confirmed on Abdullah's machine 2026-12-08 after updating Docker Desktop (Docker Compose 5.8.1).
 
 **Cause:** an old Docker Compose version. Same project, same command:
 - v5.1.4: fails with the error below.
@@ -54,3 +54,14 @@ Docker Compose (using Bake) treats the Git URL in `build:` as a local path. Sett
 **Workaround:** run Flask through Python, which is allowed: `python -m flask --app app run --port 8000 --debug`. Same for pip: `python -m pip install -r requirements.txt`.
 
 **Decision needed:** Use the `python -m ...` form in the README (Task 7.3) so it works on any Windows machine, including the mentor's.
+
+## P4 — Windows Smart App Control blocks psycopg
+
+**Date:** 2026-12-05 — **Found by:** Abdullah (with Claude)
+**Status:** Worked around on Abdullah's machine; Docker avoids it.
+
+**What happened:** running the Backoffice locally on Windows failed when it connected to PostgreSQL: `ImportError: no pq wrapper available` … `DLL load failed while importing pq: An Application Control policy has blocked this file`. Same cause as P3: Windows Smart App Control blocks unsigned files in `.venv`.
+
+**What Abdullah did:** turned Smart App Control off (Windows Security → App & browser control). Note: Microsoft says it cannot be turned back on without reinstalling Windows, so this is each member's own choice.
+
+**Better option:** run the Backoffice in Docker (`docker compose up -d --build`, service `backoffice`). The container is Linux, so Windows Application Control does not apply. This is also how the mentor will run it.
