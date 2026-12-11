@@ -99,3 +99,29 @@ def delete_user(user_id):
         db_session.commit()
         flash(f"User {user.username} deleted")
     return redirect(url_for("admin.list_users"))
+
+
+@admin.route("/branches", methods=["GET", "POST"])
+@role_required("admin")
+def branches():
+    with Session(engine) as db_session:
+        error = None
+        if request.method == "POST":
+            name = request.form.get("name", "").strip()
+            if not name:
+                error = "Branch name is required"
+            else:
+                db_session.add(Branch(name=name))
+                try:
+                    db_session.commit()
+                except IntegrityError:
+                    db_session.rollback()
+                    error = "Branch already exists"
+                else:
+                    flash(f"Branch {name} created")
+                    return redirect(url_for("admin.branches"))
+
+        all_branches = db_session.scalars(select(Branch).order_by(Branch.name)).all()
+        return render_template("admin/branches.html", branches=all_branches, error=error)
+
+    

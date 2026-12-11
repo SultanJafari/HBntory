@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Branches</h1>
+  {% if error %}<p>{{ error }}</p>{% endif %}
+  <ul>
+    {% for branch in branches %}
+      <li>{{ branch.name }}</li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="name" placeholder="New branch name">
+    <button type="submit">Add branch</button>
+  </form>
+  <p><a href="{{ url_for('admin.list_users') }}">Users</a></p>
+{% endblock %}

@@ -15,6 +15,12 @@
     <p>{{ message }}</p>
   {% endfor %}
   {% block content %}{% endblock %}
+    <script>
+    function togglePassword(box) {
+      const field = box.closest("form").querySelector("input[name=password]");
+      field.type = box.checked ? "text" : "password";
+    }
+  </script>
 
 </body>
 </html> 

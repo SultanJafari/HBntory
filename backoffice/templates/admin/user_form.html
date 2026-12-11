@@ -11,6 +11,7 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="text" name="username" placeholder="Username">
     <input type="password" name="password" placeholder="Password">
+    <label><input type="checkbox" onclick="togglePassword(this)"> Show password</label>
     <select name="branch_id">
       <option value="">-- Branch --</option>
       {% for branch in branches %}

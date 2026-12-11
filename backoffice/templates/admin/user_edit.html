@@ -6,6 +6,7 @@
   <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="password" name="password" placeholder="New password (leave empty to keep)">
+    <label><input type="checkbox" onclick="togglePassword(this)"> Show password</label>
     <select name="branch_id">
       {% for branch in branches %}
         <option value="{{ branch.id }}" {% if branch.id == user.branch_id %}selected{% endif %}>{{ branch.name }}</option>
