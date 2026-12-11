@@ -118,7 +118,7 @@ def test_admin_can_list_users(client):
 def test_admin_cannot_create_duplicate_username(client):
     login(client, "admin", "admin-pass")
     response = client.post("/admin/users/new",
-                           data={"username": "sara", "password": "x", "branch_id": "1"})
+                           data={"username": "sara", "password": "StrongPass123", "branch_id": "1"})
     assert b"Username already exists" in response.data
 
 
@@ -135,3 +135,46 @@ def test_soft_delete_keeps_the_user_row(client, engine):
     user = get_user(engine, "sara")
     assert user is not None
     assert user.is_deleted is True
+
+
+    # --- Extras ---
+
+def test_short_password_is_rejected(client):
+    login(client, "admin", "admin-pass")
+    response = client.post("/admin/users/new",
+                           data={"username": "ali", "password": "abc1", "branch_id": "1"})
+    assert b"at least 10 characters" in response.data
+
+
+def test_password_without_numbers_is_rejected(client):
+    login(client, "admin", "admin-pass")
+    response = client.post("/admin/users/new",
+                           data={"username": "ali", "password": "abcdefghijk", "branch_id": "1"})
+    assert b"letters and numbers" in response.data
+
+
+def test_password_with_username_is_rejected(client):
+    login(client, "admin", "admin-pass")
+    response = client.post("/admin/users/new",
+                           data={"username": "ali", "password": "ali123456789", "branch_id": "1"})
+    assert b"must not contain the username" in response.data
+
+
+def test_same_password_on_edit_is_rejected(client, engine):
+    login(client, "admin", "admin-pass")
+    sara_id = get_user(engine, "sara").id
+    response = client.post(f"/admin/users/{sara_id}/edit",
+                           data={"password": "sara-pass", "branch_id": "1"})
+    assert b"must be different" in response.data
+
+
+def test_admin_can_add_branch(client):
+    login(client, "admin", "admin-pass")
+    client.post("/admin/branches", data={"name": "Dammam"})
+    assert b"Dammam" in client.get("/admin/branches").data
+
+
+def test_duplicate_branch_is_rejected(client):
+    login(client, "admin", "admin-pass")
+    response = client.post("/admin/branches", data={"name": "Riyadh"})
+    assert b"Branch already exists" in response.data

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, joinedload
 from auth.guards import role_required
 from db import engine
 from models import Branch, User
-from services.security import hash_password
+from services.security import hash_password, password_problem, verify_password
 
 admin = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -37,6 +37,8 @@ def create_user():
                 error = "Username and password are required"
             elif not branch_id.isdigit() or db_session.get(Branch, int(branch_id)) is None:
                 error = "Choose a valid branch"
+            else:
+                error = password_problem(password, username)
 
             if error is None:
                 db_session.add(User(
@@ -58,6 +60,7 @@ def create_user():
 
     return render_template("admin/user_form.html", branches=branches)
 
+
 def get_common_user(db_session, user_id):
     user = db_session.get(User, user_id)
     if user is None or user.role != "user" or user.is_deleted:
@@ -76,9 +79,18 @@ def edit_user(user_id):
             new_password = request.form.get("password", "")
             branch_id = request.form.get("branch_id", "")
 
+            error = None
             if not branch_id.isdigit() or db_session.get(Branch, int(branch_id)) is None:
+                error = "Choose a valid branch"
+            elif new_password:
+                if verify_password(user.password_hash, new_password):
+                    error = "New password must be different from the current one"
+                else:
+                    error = password_problem(new_password, user.username)
+
+            if error:
                 return render_template("admin/user_edit.html", user=user,
-                                       branches=branches, error="Choose a valid branch")
+                                       branches=branches, error=error)
 
             user.branch_id = int(branch_id)
             if new_password:
@@ -123,5 +135,3 @@ def branches():
 
         all_branches = db_session.scalars(select(Branch).order_by(Branch.name)).all()
         return render_template("admin/branches.html", branches=all_branches, error=error)
-
-    

@@ -13,3 +13,13 @@ def verify_password(password_hash, password):
         return hasher.verify(password_hash, password)
     except VerifyMismatchError:
         return False
+
+
+def password_problem(password, username=""):
+    if len(password) < 10:
+        return "Password must be at least 10 characters"
+    if not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
+        return "Password must contain letters and numbers"
+    if username and username.lower() in password.lower():
+        return "Password must not contain the username"
+    return None
