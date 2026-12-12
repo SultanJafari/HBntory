@@ -71,24 +71,3 @@ def check_shopping_list(items: list[ShoppingItem]) -> dict:
         "best_combination": find_best_group(branches, products, wanted),
         "not_in_catalog": not_in_catalog
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

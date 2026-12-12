@@ -45,18 +45,7 @@ def get_stock_by_branch(branch: str) -> list[dict]:
     found = run_query("""SELECT id FROM branches
                         WHERE lower(name) = lower(%s)""", (branch,))
     if not found:
-        raise ToolError(f"Branch {branch} was not found. use list_branches to see all branches.")
+        raise ToolError(f"Branch {branch} was not found. Use list_branches to see all branches.")
     return run_query("""SELECT product_sku AS sku, quantity FROM stock
                         WHERE branch_id = %s
                         ORDER BY product_sku""", (found[0]["id"],))
-
-
-
-
-
-
-
-
-
-
-
