@@ -1,17 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Branches</h1>
-  {% if error %}<p>{{ error }}</p>{% endif %}
-  <ul>
+  <div class="page-head"><h1>Branches</h1></div>
+
+  <ul class="list">
     {% for branch in branches %}
       <li>{{ branch.name }}</li>
     {% endfor %}
   </ul>
-  <form method="post">
+
+  {% if error %}
+    <p class="form-error" role="alert">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      {{ error }}
+    </p>
+  {% endif %}
+
+  <form method="post" class="card inline-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input type="text" name="name" placeholder="New branch name">
-    <button type="submit">Add branch</button>
+    <div class="field">
+      <label for="name">New branch</label>
+      <input class="control" id="name" type="text" name="name">
+    </div>
+    <button type="submit" class="btn btn--primary">Add branch</button>
   </form>
-  <p><a href="{{ url_for('admin.list_users') }}">Users</a></p>
 {% endblock %}

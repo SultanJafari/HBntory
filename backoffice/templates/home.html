@@ -1,15 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>Home</h1>
-  <p>Logged in as {{ g.current_user.username }} ({{ g.current_user.role }})</p>
-
   {% if g.current_user.branch %}
-    <p>Branch: {{ g.current_user.branch.name }}</p>
+    <span class="branch-badge">Branch: <strong>{{ g.current_user.branch.name }}</strong></span>
   {% endif %}
+  <h1 class="greeting">Welcome, {{ g.current_user.username }}</h1>
 
-  {% if g.current_user.role == "admin" %}
-    <p><a href="{{ url_for('admin.list_users') }}">Manage users</a></p>
-        <p><a href="{{ url_for('admin.branches') }}">Manage branches</a></p>
-  {% endif %}
+  <div class="actions-grid">
+    {% if g.current_user.role == "admin" %}
+      <a class="action-card" href="{{ url_for('admin.list_users') }}">
+        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="action-card__title">Manage users</span>
+        <span class="action-card__chevron" aria-hidden="true">›</span>
+      </a>
+      <a class="action-card" href="{{ url_for('admin.branches') }}">
+        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="action-card__title">Manage branches</span>
+        <span class="action-card__chevron" aria-hidden="true">›</span>
+      </a>
+    {% else %}
+      {# Sultan: replace these two links with url_for(...) when the stock blueprint is merged #}
+      <a class="action-card" href="/stock">
+        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="action-card__title">View stock</span>
+        <span class="action-card__chevron" aria-hidden="true">›</span>
+      </a>
+      <a class="action-card" href="/stock/adjust">
+        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="action-card__title">Add or remove stock</span>
+        <span class="action-card__chevron" aria-hidden="true">›</span>
+      </a>
+    {% endif %}
+  </div>
 {% endblock %}

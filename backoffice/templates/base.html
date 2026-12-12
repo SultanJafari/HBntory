@@ -1,26 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HBNTORY</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <header>HBNTORY Backoffice</header>
-  {% if g.current_user %}
-   <form method="post" action="{{ url_for('auth.logout')}}"> 
-         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-   <button type="submit">logout</button>
-</form>
- {% endif %}
-   {% for message in get_flashed_messages() %}
-    <p>{{ message }}</p>
-  {% endfor %}
-  {% block content %}{% endblock %}
-    <script>
-    function togglePassword(box) {
-      const field = box.closest("form").querySelector("input[name=password]");
-      field.type = box.checked ? "text" : "password";
+  {% block topbar %}
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="wordmark" href="{{ url_for('auth.home') }}">HBNTORY</a>
+      {% if g.current_user %}
+        <nav class="nav">
+          <a class="nav__link" href="{{ url_for('auth.home') }}"
+             {% if request.endpoint == 'auth.home' %}aria-current="page"{% endif %}>Home</a>
+          {% if g.current_user.role == "admin" %}
+            <a class="nav__link" href="{{ url_for('admin.list_users') }}"
+               {% if request.blueprint == 'admin' and request.endpoint != 'admin.branches' %}aria-current="page"{% endif %}>Users</a>
+            <a class="nav__link" href="{{ url_for('admin.branches') }}"
+               {% if request.endpoint == 'admin.branches' %}aria-current="page"{% endif %}>Branches</a>
+          {% endif %}
+        </nav>
+        <div class="user">
+          <span>{{ g.current_user.username }}</span>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn--quiet btn--sm">Logout</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  {% endblock %}
+
+  <main class="page">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ 'flash--error' if category == 'error' else 'flash--success' }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    function togglePassword(button) {
+      const field = button.parentElement.querySelector("input");
+      const show = field.type === "password";
+      field.type = show ? "text" : "password";
+      button.textContent = show ? "Hide" : "Show";
+      button.setAttribute("aria-pressed", show);
     }
   </script>
-
 </body>
-</html> 
+</html>

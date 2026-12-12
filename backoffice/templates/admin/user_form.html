@@ -1,24 +1,40 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <h1>New user</h1>
-  {% if error %}<p>{{ error }}</p>{% endif %}
-    {% for message in get_flashed_messages() %}
-    <p>{{ message }}</p>
-  {% endfor %}
-  
-  <form method="post">
+  <div class="page-head"><h1>New user</h1></div>
+
+  <form method="post" class="card card--form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input type="text" name="username" placeholder="Username">
-    <input type="password" name="password" placeholder="Password">
-    <label><input type="checkbox" onclick="togglePassword(this)"> Show password</label>
-    <select name="branch_id">
-      <option value="">-- Branch --</option>
-      {% for branch in branches %}
-        <option value="{{ branch.id }}">{{ branch.name }}</option>
-      {% endfor %}
-    </select>
-    <button type="submit">Create</button>
+    {% if error %}
+      <p class="form-error" role="alert">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        {{ error }}
+      </p>
+    {% endif %}
+    <div class="field">
+      <label for="username">Username</label>
+      <input class="control" id="username" type="text" name="username" value="{{ request.form.get('username', '') }}">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-box">
+        <input class="control" id="password" type="password" name="password" autocomplete="new-password" aria-describedby="password-hint">
+        <button type="button" class="password-toggle" onclick="togglePassword(this)" aria-pressed="false">Show</button>
+      </div>
+      <small class="hint" id="password-hint">Use 10 or more characters, mixing letters and digits.</small>
+    </div>
+    <div class="field">
+      <label for="branch_id">Branch</label>
+      <select class="control" id="branch_id" name="branch_id">
+        <option value="">Choose a branch</option>
+        {% for branch in branches %}
+          <option value="{{ branch.id }}" {% if request.form.get('branch_id') == branch.id|string %}selected{% endif %}>{{ branch.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Create user</button>
+      <a class="btn btn--quiet" href="{{ url_for('admin.list_users') }}">Cancel</a>
+    </div>
   </form>
-  <p><a href="{{ url_for('admin.list_users') }}">Back</a></p>
 {% endblock %}

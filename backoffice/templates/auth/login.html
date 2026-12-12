@@ -1,13 +1,34 @@
 {% extends "base.html" %}
 
+{% block topbar %}{% endblock %}
+
 {% block content %}
-    <h1>login</h1>
-    {% if error %}<p>{{ error }}</p>{% endif %}
-    <form method="post">
+  <div class="auth">
+    <div class="auth__card">
+      <span class="wordmark">HBNTORY</span>
+      <h1>Log in to the Backoffice</h1>
+      <form method="post" class="auth__form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="text" name ="username" placeholder="Username">
-        <input type ="password" name="password" placeholder="Password">
-        <label><input type="checkbox" onclick="togglePassword(this)"> Show password</label>
-        <button type="submit">login</button>
-    </form>
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="control" id="username" type="text" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input class="control {% if error %}control--error{% endif %}" id="password" type="password" name="password"
+                   autocomplete="current-password" required {% if error %}aria-describedby="login-error"{% endif %}>
+            <button type="button" class="password-toggle" onclick="togglePassword(this)" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        {% if error %}
+          <p class="form-error" id="login-error" role="alert">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            {{ error }}
+          </p>
+        {% endif %}
+        <button type="submit" class="btn btn--primary btn--wide">Log in</button>
+      </form>
+    </div>
+  </div>
 {% endblock %}
