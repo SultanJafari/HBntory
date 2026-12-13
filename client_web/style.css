@@ -1,0 +1,127 @@
+/* HBntory client page.
+   Light and dark colors live in the variables below. Layout uses logical
+   properties (inline/start/end), so it flips to right-to-left by itself. */
+
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #667085;
+  --border: #d9dee5;
+  --primary: #1d5fd1;
+  --on-primary: #ffffff;
+  --hero: #14213d;
+  --on-hero: #ffffff;
+  --error: #b00020;
+  --radius: 8px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1623;
+  --surface: #172033;
+  --text: #e6ebf5;
+  --muted: #9aa6bd;
+  --border: #2a3550;
+  --primary: #3f7de8;
+  --on-primary: #ffffff;
+  --hero: #0b1322;
+  --on-hero: #e6ebf5;
+  --error: #ff8a95;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin: 0 0 12px; font-size: 1.4rem; }
+h3 { margin: 8px 0 6px; font-size: 1.05rem; }
+p { margin: 0 0 12px; }
+
+.container { max-width: 960px; margin-inline: auto; padding-inline: 16px; }
+
+/* ---------- header ---------- */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; min-height: 60px;
+}
+.brand { font-size: 1.25rem; font-weight: 700; }
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- buttons ---------- */
+.btn, .icon-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { filter: brightness(.92); }
+.btn:disabled { opacity: .5; cursor: wait; }
+.icon-btn { color: var(--text); background: transparent; border-color: var(--border); }
+.icon-btn:hover { background: var(--bg); }
+
+/* ---------- hero ---------- */
+.hero { padding: 48px 0; color: var(--on-hero); background: var(--hero); }
+.hero h1 { margin: 0 0 12px; font-size: 2rem; }
+.hero p { max-width: 640px; margin: 0; opacity: .9; }
+
+/* ---------- sections ---------- */
+main.container { padding-block: 32px 48px; }
+.how { margin-bottom: 32px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+.card, .step {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.step p { margin: 0; color: var(--muted); }
+.step-number {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  font-weight: 700;
+  color: var(--on-primary);
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* ---------- assistant ---------- */
+.hint { color: var(--muted); }
+.ask-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ask-input {
+  flex: 1 1 240px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.ask-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+#status { min-height: 1.6em; margin-top: 12px; color: var(--muted); }
+#status.error { color: var(--error); }
+#answer { line-height: 1.7; overflow-wrap: anywhere; }
+
+/* ---------- footer ---------- */
+.site-footer { padding: 20px 0; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+.site-footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .hero { padding: 32px 0; }
+  .hero h1 { font-size: 1.5rem; }
+}

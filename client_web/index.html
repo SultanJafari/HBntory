@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HBntory Visitor Search</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">HBntory</span>
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-btn">العربية</button>
+        <button type="button" id="theme-toggle" class="icon-btn">Dark</button>
+        <a id="staff-login" class="btn btn-primary" href="http://localhost:8000/login" data-i18n="staff_login">Staff login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="hero_title">Find products across all our branches</h1>
+      <p data-i18n="hero_text">HBntory shows where a product is in stock and how much each branch has, and helps you plan a shopping list. Ask in plain language.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="how">
+      <h2 data-i18n="how_title">How it works</h2>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3 data-i18n="step1_title">Ask a question</h3>
+          <p data-i18n="step1_text">Type a question about a product, a branch, or a shopping list.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3 data-i18n="step2_title">We check the stock</h3>
+          <p data-i18n="step2_text">The assistant looks in the product catalog and in each branch's stock.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3 data-i18n="step3_title">Get a clear answer</h3>
+          <p data-i18n="step3_text">You get the answer together with the branches that have what you need.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="assistant card">
+      <h2 data-i18n="assistant_title">HBntory assistant</h2>
+      <p class="hint" data-i18n="assistant_hint">Ask about a product, where it is in stock, a branch's stock, or a shopping list. Each question is answered on its own.</p>
+
+      <form id="ask-form" class="ask-form">
+        <input id="question" class="ask-input" type="text" dir="auto" maxlength="500" placeholder="List a product.." data-i18n-placeholder="placeholder" required>
+        <button id="ask-button" class="btn btn-primary" type="submit" data-i18n="ask">Ask</button>
+      </form>
+
+      <p id="status" role="status"></p>
+      <div id="answer" dir="auto"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer">© HBntory. Staff can sign in to manage stock.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
