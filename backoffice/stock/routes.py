@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from auth.guards import role_required
 from db import engine
+from i18n import inject_i18n
 from models import Branch
 from services.product_client import (
     ProductNotFound, ProductServiceUnavailable, get_product,
@@ -16,6 +17,8 @@ from services.stock import (
 )
 
 stock = Blueprint("stock", __name__)
+# Gives the stock templates _() even when the app was built without the i18n blueprint (page tests).
+stock.app_context_processor(inject_i18n)
 
 
 def db_session():
@@ -49,9 +52,6 @@ def list_stock():
         return render_template("stock/list.html", branch=branch, items=items)
 
 
-
-
-
 @stock.route("/stock/add", methods=["POST"])
 @role_required("user")
 def add_to_stock():
@@ -60,27 +60,24 @@ def add_to_stock():
     try:
         quantity = int(request.form.get("quantity", ""))
     except ValueError:
-        flash("Quantity must be a whole number.")
+        flash("Quantity must be a whole number.", "error")
         return redirect(url_for("stock.list_stock"))
 
     with db_session() as session:
         try:
             add_stock(session, branch_id, sku, quantity)
             session.commit()
-            flash(f"Added {quantity} x {sku}.")
+            flash(f"Added {quantity} x {sku}.", "success")
         except BranchNotFound:
             abort(404)
         except InvalidQuantity as exc:
-            flash(str(exc))
+            flash(str(exc), "error")
         except ProductNotFound:
-            flash(f"Product {sku} does not exist in the catalog.")
+            flash(f"Product {sku} does not exist in the catalog.", "error")
         except ProductServiceUnavailable:
-            flash("Product service is unavailable. Stock cannot be added right now.")
+            flash("Product service is unavailable. Stock cannot be added right now.", "error")
 
     return redirect(url_for("stock.list_stock"))
-
-
-
 
 
 @stock.route("/stock/remove", methods=["POST"])
@@ -91,22 +88,20 @@ def remove_from_stock():
     try:
         quantity = int(request.form.get("quantity", ""))
     except ValueError:
-        flash("Quantity must be a whole number.")
+        flash("Quantity must be a whole number.", "error")
         return redirect(url_for("stock.list_stock"))
 
     with db_session() as session:
         try:
             remove_stock(session, branch_id, sku, quantity)
             session.commit()
-            flash(f"Removed {quantity} x {sku}.")
+            flash(f"Removed {quantity} x {sku}.", "success")
         except BranchNotFound:
             abort(404)
         except (InvalidQuantity, InsufficientStock) as exc:
-            flash(str(exc))
+            flash(str(exc), "error")
 
     return redirect(url_for("stock.list_stock"))
-
-
 
 
 @stock.route("/stock/query")
@@ -115,7 +110,7 @@ def query_stock():
     branch_id = g.current_user.branch_id
     sku = request.args.get("sku", "").strip()
     if not sku:
-        flash("Enter a SKU to look up.")
+        flash("Enter a SKU to look up.", "error")
         return redirect(url_for("stock.list_stock"))
 
     with db_session() as session:

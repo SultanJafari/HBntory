@@ -1,34 +1,34 @@
 {% extends "base.html" %}
 
 {% block content %}
-  {% if g.current_user.branch %}
-    <span class="branch-badge">Branch: <strong>{{ g.current_user.branch.name }}</strong></span>
-  {% endif %}
-  <h1 class="greeting">Welcome, {{ g.current_user.username }}</h1>
+  <div class="page-head">
+    <div class="title-block">
+      <h1>{{ _("Welcome, {name}", name=g.current_user.username) }}</h1>
+      <p class="page-sub">{{ _("What would you like to do today?") }}</p>
+    </div>
+    {% if g.current_user.branch %}
+      <span class="branch-badge">{{ _("Branch") }}: <strong>{{ _(g.current_user.branch.name) }}</strong></span>
+    {% endif %}
+  </div>
 
+  <h2 class="section-title">{{ _("Quick actions") }}</h2>
   <div class="actions-grid">
     {% if g.current_user.role == "admin" %}
       <a class="action-card" href="{{ url_for('admin.list_users') }}">
-        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="action-card__title">Manage users</span>
-        <span class="action-card__chevron" aria-hidden="true">›</span>
+        <span class="action-card__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="3"/><path d="M2 17c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13 4.2a3 3 0 0 1 0 5.6M15.5 12.3c1.6.7 2.5 2.3 2.5 4.7"/></svg></span>
+        <span class="action-card__title">{{ _("Manage users") }}</span>
+        <span class="action-card__chevron" aria-hidden="true">&rsaquo;</span>
       </a>
       <a class="action-card" href="{{ url_for('admin.branches') }}">
-        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="action-card__title">Manage branches</span>
-        <span class="action-card__chevron" aria-hidden="true">›</span>
+        <span class="action-card__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V8l7-4 7 4v9M7 17v-5h6v5"/></svg></span>
+        <span class="action-card__title">{{ _("Manage branches") }}</span>
+        <span class="action-card__chevron" aria-hidden="true">&rsaquo;</span>
       </a>
     {% else %}
-      {# Sultan: replace these two links with url_for(...) when the stock blueprint is merged #}
-      <a class="action-card" href="/stock">
-        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="action-card__title">View stock</span>
-        <span class="action-card__chevron" aria-hidden="true">›</span>
-      </a>
-      <a class="action-card" href="/stock/adjust">
-        <span class="action-card__icon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="action-card__title">Add or remove stock</span>
-        <span class="action-card__chevron" aria-hidden="true">›</span>
+      <a class="action-card" href="{{ url_for('stock.list_stock') }}">
+        <span class="action-card__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg></span>
+        <span class="action-card__title">{{ _("Stock") }}</span>
+        <span class="action-card__chevron" aria-hidden="true">&rsaquo;</span>
       </a>
     {% endif %}
   </div>

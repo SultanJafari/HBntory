@@ -1,40 +1,82 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="page-head page-head--split">
-    <h1>Users</h1>
-    <a class="btn btn--primary" href="{{ url_for('admin.create_user') }}">New user</a>
+  {% set branch_names = users|selectattr('branch')|map(attribute='branch.name')|unique|list %}
+  <div class="page-head">
+    <div class="title-block">
+      <h1>{{ _("Users") }}</h1>
+      <p class="page-sub">{{ _("Create accounts for staff and assign them to a branch.") }}</p>
+    </div>
+    <a class="btn btn--primary" href="{{ url_for('admin.create_user') }}">{{ _("New user") }}</a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="3"/><path d="M2 17c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13 4.2a3 3 0 0 1 0 5.6M15.5 12.3c1.6.7 2.5 2.3 2.5 4.7"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Total accounts") }}</span><span class="stat__value">{{ users|length }}</span></div>
+    </div>
+    <div class="stat">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.8 10.2 2.4 2.4 4-4.6"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Active") }}</span><span class="stat__value">{{ users|rejectattr('is_deleted')|list|length }}</span></div>
+    </div>
+    <div class="stat stat--warn">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Deleted") }}</span><span class="stat__value">{{ users|selectattr('is_deleted')|list|length }}</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+      <input class="control" id="user-search" type="search" placeholder="{{ _('Search users...') }}" aria-label="{{ _('Search users...') }}">
+    </div>
+    <select class="control" id="filter-role" aria-label="{{ _('Role') }}">
+      <option value="">{{ _("All roles") }}</option>
+      <option value="admin">{{ _("admin") }}</option>
+      <option value="user">{{ _("user") }}</option>
+    </select>
+    <select class="control" id="filter-branch" aria-label="{{ _('Branch') }}">
+      <option value="">{{ _("All branches") }}</option>
+      {% for name in branch_names %}<option value="{{ name }}">{{ _(name) }}</option>{% endfor %}
+    </select>
+    <select class="control" id="filter-status" aria-label="{{ _('Status') }}">
+      <option value="">{{ _("All statuses") }}</option>
+      <option value="active">{{ _("Active") }}</option>
+      <option value="deleted">{{ _("Deleted") }}</option>
+    </select>
   </div>
 
   <div class="table-wrap">
-    <table class="table">
+    <table class="table" id="users-table">
       <thead>
-        <tr><th>Username</th><th>Role</th><th>Branch</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+        <tr><th>{{ _("Username") }}</th><th>{{ _("Role") }}</th><th>{{ _("Branch") }}</th><th>{{ _("Status") }}</th><th><span class="visually-hidden">{{ _("Actions") }}</span></th></tr>
       </thead>
       <tbody>
         {% for user in users %}
-          <tr class="{{ 'row--deleted' if user.is_deleted else '' }}">
+          <tr class="{{ 'row--deleted' if user.is_deleted else '' }}"
+              data-name="{{ user.username|lower }}" data-role="{{ user.role }}"
+              data-branch="{{ user.branch.name if user.branch else '' }}" data-status="{{ 'deleted' if user.is_deleted else 'active' }}">
             <td class="username">{{ user.username }}</td>
-            <td>{{ user.role }}</td>
-            <td>{{ user.branch.name if user.branch else "-" }}</td>
+            <td>{{ _(user.role) }}</td>
+            <td>{{ _(user.branch.name) if user.branch else "-" }}</td>
             <td>
               {% if user.is_deleted %}
-                <span class="badge badge--deleted">Deleted</span>
+                <span class="badge badge--deleted">{{ _("Deleted") }}</span>
               {% else %}
-                <span class="badge badge--active">Active</span>
+                <span class="badge badge--active">{{ _("Active") }}</span>
               {% endif %}
             </td>
             <td>
               {% if user.role == "user" %}
                 <div class="actions">
                   {% if user.is_deleted %}
-                    <button class="btn btn--outline btn--sm" disabled>Edit</button>
-                    <button class="btn btn--outline-danger btn--sm" disabled>Delete</button>
+                    <button class="btn btn--outline btn--sm" disabled>{{ _("Edit") }}</button>
+                    <button class="btn btn--outline-danger btn--sm" disabled>{{ _("Delete") }}</button>
                   {% else %}
-                    <a class="btn btn--outline btn--sm" href="{{ url_for('admin.edit_user', user_id=user.id) }}">Edit</a>
+                    <a class="btn btn--outline btn--sm" href="{{ url_for('admin.edit_user', user_id=user.id) }}">{{ _("Edit") }}</a>
                     <form method="post" action="{{ url_for('admin.delete_user', user_id=user.id) }}">
                       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                      <button type="submit" class="btn btn--outline-danger btn--sm">Delete</button>
+                      <button type="submit" class="btn btn--outline-danger btn--sm">{{ _("Delete") }}</button>
                     </form>
                   {% endif %}
                 </div>
@@ -44,5 +86,30 @@
         {% endfor %}
       </tbody>
     </table>
+    <div class="table-foot" id="users-count" data-template="{{ _('Showing {shown} of {total}') }}">{{ _("Showing {shown} of {total}", shown=users|length, total=users|length) }}</div>
   </div>
+
+  <script>
+    // Filter the table in the page (no reload). Everything stays on this page.
+    (function () {
+      var search = document.getElementById("user-search");
+      var role = document.getElementById("filter-role");
+      var branch = document.getElementById("filter-branch");
+      var status = document.getElementById("filter-status");
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#users-table tbody tr"));
+      var count = document.getElementById("users-count");
+      function apply() {
+        var text = search.value.trim().toLowerCase(), shown = 0;
+        rows.forEach(function (row) {
+          var d = row.dataset;
+          var ok = (!text || d.name.indexOf(text) !== -1) && (!role.value || d.role === role.value) &&
+                   (!branch.value || d.branch === branch.value) && (!status.value || d.status === status.value);
+          row.hidden = !ok;
+          if (ok) { shown += 1; }
+        });
+        count.textContent = count.dataset.template.replace("{shown}", shown).replace("{total}", rows.length);
+      }
+      [search, role, branch, status].forEach(function (el) { el.addEventListener("input", apply); });
+    })();
+  </script>
 {% endblock %}

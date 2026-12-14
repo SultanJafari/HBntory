@@ -3,32 +3,60 @@
 {% block topbar %}{% endblock %}
 
 {% block content %}
-  <div class="auth">
-    <div class="auth__card">
-      <span class="wordmark">HBNTORY</span>
-      <h1>Log in to the Backoffice</h1>
-      <form method="post" class="auth__form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="field">
-          <label for="username">Username</label>
-          <input class="control" id="username" type="text" name="username" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="password-box">
-            <input class="control {% if error %}control--error{% endif %}" id="password" type="password" name="password"
-                   autocomplete="current-password" required {% if error %}aria-describedby="login-error"{% endif %}>
-            <button type="button" class="password-toggle" onclick="togglePassword(this)" aria-pressed="false">Show</button>
+  <div class="login">
+    <div class="login__main">
+      <div class="login__tools">
+        {% include "_controls.html" %}
+      </div>
+
+      <div class="login__card">
+        <p class="login__brand">HBNTORY</p>
+        <h1>{{ _("Log in to the Backoffice") }}</h1>
+        <p class="page-sub">{{ _("Enter your username and password.") }}</p>
+        <form method="post" class="auth__form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="username">{{ _("Username") }}</label>
+            <input class="control" id="username" type="text" name="username" autocomplete="username" required>
           </div>
-        </div>
-        {% if error %}
-          <p class="form-error" id="login-error" role="alert">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            {{ error }}
-          </p>
-        {% endif %}
-        <button type="submit" class="btn btn--primary btn--wide">Log in</button>
-      </form>
+          <div class="field">
+            <label for="password">{{ _("Password") }}</label>
+            <div class="password-box">
+              <input class="control {% if error %}control--error{% endif %}" id="password" type="password" name="password"
+                     autocomplete="current-password" required {% if error %}aria-describedby="login-error"{% endif %}>
+              <button type="button" class="password-toggle" onclick="togglePassword(this)" aria-pressed="false">{{ _("Show") }}</button>
+            </div>
+          </div>
+          {% if error %}
+            <p class="form-error" id="login-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              {{ _(error) }}
+            </p>
+          {% endif %}
+          <button type="submit" class="btn btn--primary btn--wide">{{ _("Log in") }}</button>
+        </form>
+      </div>
+
+      <p class="login__foot">{{ _("Staff only") }} · HBNTORY</p>
     </div>
+
+    <aside class="login__art" aria-hidden="true">
+      <svg viewBox="0 0 420 300" fill="none">
+        <g stroke="#7fd8b0" stroke-width="3" stroke-linecap="round" opacity=".55">
+          <path d="M20 280V20M400 280V20M20 20h380M20 110h380M20 200h380M20 280h380"/>
+        </g>
+        <g fill="#ffffff" opacity=".9">
+          <rect x="40" y="62" width="60" height="42" rx="4"/><rect x="112" y="76" width="46" height="28" rx="4"/><rect x="172" y="56" width="72" height="48" rx="4"/><rect x="264" y="70" width="50" height="34" rx="4"/><rect x="326" y="60" width="56" height="44" rx="4"/>
+        </g>
+        <g fill="#7fd8b0" opacity=".95">
+          <rect x="40" y="150" width="52" height="50" rx="4"/><rect x="104" y="164" width="70" height="36" rx="4"/><rect x="190" y="146" width="48" height="54" rx="4"/><rect x="252" y="160" width="64" height="40" rx="4"/><rect x="330" y="152" width="50" height="48" rx="4"/>
+        </g>
+        <g fill="#ffffff" opacity=".8">
+          <rect x="40" y="238" width="74" height="42" rx="4"/><rect x="128" y="226" width="54" height="54" rx="4"/><rect x="198" y="244" width="62" height="36" rx="4"/><rect x="276" y="232" width="48" height="48" rx="4"/><rect x="338" y="246" width="44" height="34" rx="4"/>
+        </g>
+      </svg>
+      <h2>{{ _("Stock, branch by branch.") }}</h2>
+      <p>{{ _("Add, remove and check the quantities of your branch in one place.") }}</p>
+    </aside>
   </div>
 {% endblock %}

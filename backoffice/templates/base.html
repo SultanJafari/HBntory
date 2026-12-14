@@ -1,54 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}" dir="{{ text_dir }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HBNTORY</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    // Set the saved theme and sidebar state before the page is drawn, so nothing jumps.
+    (function () {
+      var saved = null, side = null;
+      try { saved = localStorage.getItem("hb-theme"); side = localStorage.getItem("hb-sidebar"); } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var root = document.documentElement;
+      root.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      if (side === "collapsed") { root.classList.add("sidebar-collapsed"); }
+    })();
+  </script>
 </head>
 <body>
   {% block topbar %}
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="wordmark" href="{{ url_for('auth.home') }}">HBNTORY</a>
-      {% if g.current_user %}
-        <nav class="nav">
-          <a class="nav__link" href="{{ url_for('auth.home') }}"
-             {% if request.endpoint == 'auth.home' %}aria-current="page"{% endif %}>Home</a>
-          {% if g.current_user.role == "admin" %}
-            <a class="nav__link" href="{{ url_for('admin.list_users') }}"
-               {% if request.blueprint == 'admin' and request.endpoint != 'admin.branches' %}aria-current="page"{% endif %}>Users</a>
-            <a class="nav__link" href="{{ url_for('admin.branches') }}"
-               {% if request.endpoint == 'admin.branches' %}aria-current="page"{% endif %}>Branches</a>
-          {% endif %}
-        </nav>
-        <div class="user">
-          <span>{{ g.current_user.username }}</span>
-          <form method="post" action="{{ url_for('auth.logout') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="btn btn--quiet btn--sm">Logout</button>
-          </form>
-        </div>
-      {% endif %}
-    </div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('auth.home') }}">
+      <span class="brand__mark"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg></span>
+      <span class="brand__text">HBNTORY</span>
+    </a>
+    {% if g.current_user %}
+      <nav class="nav">
+        <a class="nav__link" href="{{ url_for('auth.home') }}" title="{{ _('Home') }}"
+           {% if request.endpoint == 'auth.home' %}aria-current="page"{% endif %}>
+          <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 10 4l7 6.5V17a1 1 0 0 1-1 1h-3.5v-5h-5v5H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="nav__text">{{ _("Home") }}</span>
+        </a>
+        {% if g.current_user.role == "admin" %}
+          <a class="nav__link" href="{{ url_for('admin.list_users') }}" title="{{ _('Users') }}"
+             {% if request.blueprint == 'admin' and request.endpoint != 'admin.branches' %}aria-current="page"{% endif %}>
+            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="3"/><path d="M2 17c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13 4.2a3 3 0 0 1 0 5.6M15.5 12.3c1.6.7 2.5 2.3 2.5 4.7"/></svg>
+            <span class="nav__text">{{ _("Users") }}</span>
+          </a>
+          <a class="nav__link" href="{{ url_for('admin.branches') }}" title="{{ _('Branches') }}"
+             {% if request.endpoint == 'admin.branches' %}aria-current="page"{% endif %}>
+            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V8l7-4 7 4v9M7 17v-5h6v5"/></svg>
+            <span class="nav__text">{{ _("Branches") }}</span>
+          </a>
+        {% else %}
+          <a class="nav__link" href="{{ url_for('stock.list_stock') }}" title="{{ _('Stock') }}"
+             {% if request.blueprint == 'stock' %}aria-current="page"{% endif %}>
+            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg>
+            <span class="nav__text">{{ _("Stock") }}</span>
+          </a>
+        {% endif %}
+      </nav>
+      <div class="sidebar__bottom">
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="nav__link" title="{{ _('Logout') }}">
+            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12.5 6.5 16 10l-3.5 3.5M16 10H7.5"/></svg>
+            <span class="nav__text">{{ _("Logout") }}</span>
+          </button>
+        </form>
+      </div>
+    {% endif %}
+  </aside>
+
+  <header class="header">
+    <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="{{ _('Toggle menu') }}" aria-controls="sidebar">
+      <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <span class="header__spacer"></span>
+    {% include "_controls.html" %}
+    {% if g.current_user %}
+      <span class="userchip">
+        <span class="avatar" aria-hidden="true">{{ g.current_user.username[:2]|upper }}</span>
+        <span class="userchip__name">{{ g.current_user.username }}</span>
+      </span>
+    {% endif %}
   </header>
   {% endblock %}
 
   <main class="page">
     {% for category, message in get_flashed_messages(with_categories=true) %}
-      <p class="flash {{ 'flash--error' if category == 'error' else 'flash--success' }}" role="status">{{ message }}</p>
+      <p class="flash {{ 'flash--error' if category == 'error' else 'flash--success' }}" role="status">{{ _(message) }}</p>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
 
   <script>
+    // Texts the scripts need, already in the current language.
+    var LABELS = {
+      show: {{ _("Show")|tojson }}, hide: {{ _("Hide")|tojson }},
+      dark: {{ _("Dark mode")|tojson }}, light: {{ _("Light mode")|tojson }}
+    };
+
     function togglePassword(button) {
       const field = button.parentElement.querySelector("input");
       const show = field.type === "password";
       field.type = show ? "text" : "password";
-      button.textContent = show ? "Hide" : "Show";
+      button.textContent = show ? LABELS.hide : LABELS.show;
       button.setAttribute("aria-pressed", show);
     }
+
+    // Dark / light switch (in the header and on the login page).
+    (function () {
+      var button = document.getElementById("theme-toggle");
+      if (!button) { return; }
+      var root = document.documentElement;
+      function label() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        var text = dark ? LABELS.light : LABELS.dark;
+        button.setAttribute("aria-label", text);
+        button.setAttribute("title", text);
+        button.setAttribute("aria-pressed", dark ? "true" : "false");
+      }
+      button.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("hb-theme", next); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+
+    // Sidebar: collapse on a computer, slide in on a phone.
+    (function () {
+      var button = document.getElementById("sidebar-toggle");
+      if (!button) { return; }
+      var root = document.documentElement;
+      button.addEventListener("click", function () {
+        if (window.matchMedia("(max-width: 860px)").matches) {
+          root.classList.toggle("sidebar-open");
+        } else {
+          var collapsed = root.classList.toggle("sidebar-collapsed");
+          try { localStorage.setItem("hb-sidebar", collapsed ? "collapsed" : "open"); } catch (e) {}
+        }
+      });
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest("#sidebar") && !event.target.closest("#sidebar-toggle")) {
+          root.classList.remove("sidebar-open");
+        }
+        if (!event.target.closest("details.menu")) {
+          document.querySelectorAll("details.menu[open]").forEach(function (d) { d.removeAttribute("open"); });
+        }
+      });
+    })();
   </script>
 </body>
 </html>

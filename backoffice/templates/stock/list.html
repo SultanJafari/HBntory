@@ -1,38 +1,126 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Stock: {{ branch.name }}</h1>
+  {% set low_limit = 10 %}
+  <div class="page-head">
+    <div class="title-block">
+      <h1>{{ _("Stock: {branch}", branch=_(branch.name)) }}</h1>
+      <p class="page-sub">{{ _("Check, add and remove the products of this branch.") }}</p>
+    </div>
+  </div>
 
-  <form method="get" action="{{ url_for('stock.query_stock') }}">
-    <input name="sku" placeholder="SKU to look up" required>
-    <button type="submit">Check quantity</button>
-  </form>
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Total products") }}</span><span class="stat__value">{{ items|length }}</span></div>
+    </div>
+    <div class="stat">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 2.5 7 10 11l7.5-4zM2.5 10.5 10 14.5l7.5-4M2.5 14 10 18l7.5-4"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Total stock") }}</span><span class="stat__value">{{ items|sum(attribute='quantity') }}</span></div>
+    </div>
+    <div class="stat stat--warn">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 17H2zM10 8v4M10 14.5h.01"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Low stock") }}</span><span class="stat__value">{{ items|selectattr('quantity', 'gt', 0)|selectattr('quantity', 'lt', low_limit)|list|length }}</span></div>
+    </div>
+    <div class="stat stat--bad">
+      <span class="stat__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7.5 7.5 5 5m0-5-5 5"/></svg></span>
+      <div class="stat__body"><span class="stat__label">{{ _("Out of stock") }}</span><span class="stat__value">{{ items|selectattr('quantity', 'eq', 0)|list|length }}</span></div>
+    </div>
+  </div>
 
-  <form method="post" action="{{ url_for('stock.add_to_stock') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input name="sku" placeholder="SKU, e.g. HB-MON-2101" required>
-    <input name="quantity" type="number" min="1" placeholder="Quantity" required>
-    <button type="submit">Add stock</button>
-  </form>
+  <div class="stock-panels" id="adjust">
+    <section class="card panel">
+      <h2 class="panel__title">{{ _("Check quantity") }}</h2>
+      <form method="get" action="{{ url_for('stock.query_stock') }}">
+        <div class="field">
+          <label for="query-sku">{{ _("SKU") }}</label>
+          <input class="control" id="query-sku" name="sku" placeholder="{{ _('SKU to look up') }}" required>
+        </div>
+        <button type="submit" class="btn btn--outline">{{ _("Check quantity") }}</button>
+      </form>
+    </section>
 
-  <form method="post" action="{{ url_for('stock.remove_from_stock') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input name="sku" placeholder="SKU" required>
-    <input name="quantity" type="number" min="1" placeholder="Quantity" required>
-    <button type="submit">Remove stock</button>
-  </form>
+    <section class="card panel panel--add">
+      <h2 class="panel__title">{{ _("Add stock") }}</h2>
+      <form method="post" action="{{ url_for('stock.add_to_stock') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="add-sku">{{ _("SKU") }}</label>
+          <input class="control" id="add-sku" name="sku" placeholder="{{ _('SKU, e.g. HB-MON-2101') }}" required>
+        </div>
+        <div class="field">
+          <label for="add-quantity">{{ _("Quantity") }}</label>
+          <input class="control" id="add-quantity" name="quantity" type="number" min="1" placeholder="{{ _('Quantity') }}" required>
+        </div>
+        <button type="submit" class="btn btn--success">{{ _("Add stock") }}</button>
+      </form>
+    </section>
+
+    <section class="card panel panel--remove">
+      <h2 class="panel__title">{{ _("Remove stock") }}</h2>
+      <form method="post" action="{{ url_for('stock.remove_from_stock') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="remove-sku">{{ _("SKU") }}</label>
+          <input class="control" id="remove-sku" name="sku" placeholder="{{ _('SKU') }}" required>
+        </div>
+        <div class="field">
+          <label for="remove-quantity">{{ _("Quantity") }}</label>
+          <input class="control" id="remove-quantity" name="quantity" type="number" min="1" placeholder="{{ _('Quantity') }}" required>
+        </div>
+        <button type="submit" class="btn btn--danger">{{ _("Remove stock") }}</button>
+      </form>
+    </section>
+  </div>
 
   {% if items %}
-    <table>
-      <tr><th>SKU</th><th>Product</th><th>Quantity</th></tr>
-      {% for item in items %}
-        <tr>
-          <td>{{ item.sku }}</td>
-          <td>{{ item.name }}</td>
-          <td>{{ item.quantity }}</td>
-        </tr>
-      {% endfor %}
-    </table>
+    <div class="toolbar">
+      <div class="search">
+        <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+        <input class="control" id="stock-search" type="search" placeholder="{{ _('Search products...') }}" aria-label="{{ _('Search products...') }}">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table stock-table" id="stock-table">
+        <thead>
+          <tr><th>{{ _("SKU") }}</th><th>{{ _("Product") }}</th><th>{{ _("Quantity") }}</th><th>{{ _("Status") }}</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>{{ item.sku }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>
+                {% if item.quantity == 0 %}
+                  <span class="status status--out">{{ _("Out of stock") }}</span>
+                {% elif item.quantity < low_limit %}
+                  <span class="status status--low">{{ _("Low stock") }}</span>
+                {% else %}
+                  <span class="status status--in">{{ _("In stock") }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <script>
+      // Filter the rows by SKU or product name while typing.
+      (function () {
+        var box = document.getElementById("stock-search");
+        var rows = document.querySelectorAll("#stock-table tbody tr");
+        box.addEventListener("input", function () {
+          var text = box.value.trim().toLowerCase();
+          rows.forEach(function (row) {
+            row.hidden = text && row.cells[0].textContent.toLowerCase().indexOf(text) === -1 &&
+                         row.cells[1].textContent.toLowerCase().indexOf(text) === -1;
+          });
+        });
+      })();
+    </script>
   {% else %}
-    <p>No stock in this branch.</p>
+    <div class="card empty-state">
+      <p>{{ _("No stock in this branch.") }}</p>
+    </div>
   {% endif %}
 {% endblock %}
