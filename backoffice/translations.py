@@ -34,7 +34,6 @@ AR = {
     "Log in to the Backoffice": "تسجيل الدخول إلى لوحة الإدارة",
     "Enter your username and password.": "أدخل اسم المستخدم وكلمة المرور.",
     "Log in": "دخول",
-    "Wrong username or password.": "اسم المستخدم أو كلمة المرور غير صحيحة.",
     "Welcome back.": "أهلاً بعودتك.",
 
     # Home
@@ -105,15 +104,41 @@ AR = {
     "Jeddah": "جدة",
     "Jezan": "جازان",
 
-        # Messages from the stock routes
+    # Messages: login and users (auth and admin routes)
+    "Invalid username or password": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+    "Username and password are required": "اسم المستخدم وكلمة المرور مطلوبان.",
+    "Choose a valid branch": "اختر فرعاً صالحاً.",
+    "Username already exists": "اسم المستخدم موجود مسبقاً.",
+    "New password must be different from the current one": "يجب أن تختلف كلمة المرور الجديدة عن الحالية.",
+    "Password must be at least 10 characters": "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.",
+    "Password must contain letters and numbers": "يجب أن تحتوي كلمة المرور على حروف وأرقام.",
+    "Password must not contain the username": "يجب ألا تحتوي كلمة المرور على اسم المستخدم.",
+
+    # Messages: branches
+    "Branch name is required": "اسم الفرع مطلوب.",
+    "Branch already exists": "الفرع موجود مسبقاً.",
+    "This branch has users or stock, so it cannot be deleted": "لا يمكن حذف هذا الفرع لأن فيه موظفين أو مخزون.",
+    "Delete this branch?": "حذف هذا الفرع؟",
+    "Edit branch": "تعديل الفرع",
+    "Back to branches": "العودة إلى الفروع",
+    "Branch name": "اسم الفرع",
+
+    # Messages: stock (services and stock routes)
+    "Quantity must be a positive whole number": "يجب أن تكون الكمية عدداً صحيحاً موجباً.",
     "Quantity must be a whole number.": "يجب أن تكون الكمية رقماً صحيحاً.",
     "Product service is unavailable. Stock cannot be added right now.": "خدمة المنتجات غير متاحة. لا يمكن إضافة المخزون الآن.",
     "Enter a SKU to look up.": "أدخل رمز المنتج للبحث.",
-    "Password must be at least 10 characters.": "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.",
 }
 
 # Messages that contain numbers or names: regular expression -> Arabic text with {0}, {1} for the captured parts.
 PATTERNS = [
+    (re.compile(r"^User (.+) created$"), "تم إنشاء المستخدم {0}."),
+    (re.compile(r"^User (.+) updated$"), "تم تحديث المستخدم {0}."),
+    (re.compile(r"^User (.+) deleted$"), "تم حذف المستخدم {0}."),
+    (re.compile(r"^Branch (.+) created$"), "تم إنشاء الفرع {0}."),
+    (re.compile(r"^Branch (.+) updated$"), "تم تحديث الفرع {0}."),
+    (re.compile(r"^Branch (.+) deleted$"), "تم حذف الفرع {0}."),
+    (re.compile(r"^Only (\d+) in stock$"), "المتوفر {0} فقط في المخزون."),
     (re.compile(r"^Added (\d+) x (.+)\.$"), "تمت إضافة {0} × {1}."),
     (re.compile(r"^Removed (\d+) x (.+)\.$"), "تمت إزالة {0} × {1}."),
     (re.compile(r"^Product (.+) does not exist in the catalog\.$"), "المنتج {0} غير موجود في الكتالوج."),

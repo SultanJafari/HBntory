@@ -13,7 +13,18 @@
       {% for branch in branches %}
         <div class="branch-item">
           <span class="branch-item__icon"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V8l7-4 7 4v9M7 17v-5h6v5"/></svg></span>
-          <span>{{ _(branch.name) }}</span>
+          <span class="branch-item__name">{{ _(branch.name) }}</span>
+          <div class="branch-item__actions">
+            <a class="btn btn--quiet btn--sm" href="{{ url_for('admin.edit_branch', branch_id=branch.id) }}">{{ _("Edit") }}</a>
+            <form method="post" action="{{ url_for('admin.delete_branch', branch_id=branch.id) }}"
+                  onsubmit='return confirm({{ _("Delete this branch?")|tojson }});'>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn--quiet btn--sm"
+                      {% if branch.id in in_use %}disabled title="{{ _('This branch has users or stock, so it cannot be deleted') }}"{% endif %}>
+                {{ _("Delete") }}
+              </button>
+            </form>
+          </div>
         </div>
       {% endfor %}
     </section>

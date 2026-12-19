@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from auth.guards import role_required
 from db import engine
-from models import Branch, User
+from models import Branch, Stock, User
 from services.security import hash_password, password_problem, verify_password
 
 admin = Blueprint("admin", __name__, url_prefix="/admin")
@@ -113,6 +113,15 @@ def delete_user(user_id):
     return redirect(url_for("admin.list_users"))
 
 
+def branch_ids_in_use(db_session):
+    """Ids of the branches that have users (even deleted ones) or stock rows."""
+    with_users = set(db_session.scalars(
+        select(User.branch_id).where(User.branch_id.is_not(None))
+    ).all())
+    with_stock = set(db_session.scalars(select(Stock.branch_id)).all())
+    return with_users | with_stock
+
+
 @admin.route("/branches", methods=["GET", "POST"])
 @role_required("admin")
 def branches():
@@ -134,4 +143,54 @@ def branches():
                     return redirect(url_for("admin.branches"))
 
         all_branches = db_session.scalars(select(Branch).order_by(Branch.name)).all()
-        return render_template("admin/branches.html", branches=all_branches, error=error)
+        return render_template("admin/branches.html", branches=all_branches,
+                               in_use=branch_ids_in_use(db_session), error=error)
+
+
+@admin.route("/branches/<int:branch_id>/edit", methods=["GET", "POST"])
+@role_required("admin")
+def edit_branch(branch_id):
+    with Session(engine) as db_session:
+        branch = db_session.get(Branch, branch_id)
+        if branch is None:
+            abort(404)
+
+        error = None
+        form_name = branch.name
+        if request.method == "POST":
+            form_name = request.form.get("name", "").strip()
+            if not form_name:
+                error = "Branch name is required"
+            elif form_name == branch.name:
+                return redirect(url_for("admin.branches"))
+            else:
+                branch.name = form_name
+                try:
+                    db_session.commit()
+                except IntegrityError:
+                    db_session.rollback()
+                    error = "Branch already exists"
+                else:
+                    flash(f"Branch {form_name} updated")
+                    return redirect(url_for("admin.branches"))
+
+        return render_template("admin/branch_edit.html", branch=branch,
+                               error=error, form_name=form_name)
+
+
+@admin.route("/branches/<int:branch_id>/delete", methods=["POST"])
+@role_required("admin")
+def delete_branch(branch_id):
+    with Session(engine) as db_session:
+        branch = db_session.get(Branch, branch_id)
+        if branch is None:
+            abort(404)
+
+        if branch_id in branch_ids_in_use(db_session):
+            flash("This branch has users or stock, so it cannot be deleted", "error")
+        else:
+            name = branch.name
+            db_session.delete(branch)
+            db_session.commit()
+            flash(f"Branch {name} deleted")
+    return redirect(url_for("admin.branches"))

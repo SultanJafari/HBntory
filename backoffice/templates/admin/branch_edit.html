@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <p><a href="{{ url_for('admin.branches') }}">&larr; {{ _("Back to branches") }}</a></p>
+
+  <div class="page-head">
+    <div class="title-block">
+      <h1>{{ _("Edit branch") }}</h1>
+    </div>
+  </div>
+
+  <form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if error %}
+      <p class="form-error" role="alert">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        {{ _(error) }}
+      </p>
+    {% endif %}
+    <div class="field">
+      <label for="name">{{ _("Branch name") }}</label>
+      <input class="control" id="name" type="text" name="name" value="{{ form_name }}">
+    </div>
+    <a class="btn btn--quiet" href="{{ url_for('admin.branches') }}">{{ _("Cancel") }}</a>
+    <button type="submit" class="btn btn--primary">{{ _("Save") }}</button>
+  </form>
+{% endblock %}
