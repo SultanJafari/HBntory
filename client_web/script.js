@@ -4,9 +4,14 @@ const button = document.getElementById("ask-button");
 const statusLine = document.getElementById("status");
 const answerBox = document.getElementById("answer");
 
-function showStatus(message, isError) {
+// Message in the current page language (ui.js provides hbText).
+function text(key, fallback) {
+  return (window.hbText && window.hbText(key)) || fallback;
+}
+
+function showStatus(message, isError, isLoading) {
   statusLine.textContent = message;
-  statusLine.className = isError ? "error" : "";
+  statusLine.className = isError ? "error" : isLoading ? "loading" : "";
 }
 
 function showAnswer(text) {
@@ -17,18 +22,26 @@ function showAnswer(text) {
   }
 }
 
+// Example questions: fill the box and send.
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    input.value = chip.textContent;
+    form.requestSubmit();
+  });
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const question = input.value.trim();
   if (!question) {
-    showStatus("Please type a question.", true);
+    showStatus(text("status_empty", "Please type a question."), true);
     return;
   }
 
   button.disabled = true;
   answerBox.innerHTML = "";
-  showStatus("Thinking...", false);
+  showStatus(text("status_thinking", "Thinking"), false, true);
 
   try {
     const response = await fetch("/api/ask", {
@@ -38,7 +51,7 @@ form.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
-      showStatus("Your question could not be sent. Please check it and try again.", true);
+      showStatus(text("status_rejected", "Your question could not be sent. Please check it and try again."), true);
       return;
     }
 
@@ -46,7 +59,7 @@ form.addEventListener("submit", async (event) => {
     showStatus("", false);
     showAnswer(data.answer);
   } catch (error) {
-    showStatus("The assistant service is not reachable right now. Please try again later.", true);
+    showStatus(text("status_unreachable", "The assistant service is not reachable right now. Please try again later."), true);
   } finally {
     button.disabled = false;
   }
