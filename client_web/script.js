@@ -3,6 +3,7 @@ const input = document.getElementById("question");
 const button = document.getElementById("ask-button");
 const statusLine = document.getElementById("status");
 const answerBox = document.getElementById("answer");
+const chips = document.querySelectorAll(".chip");
 
 // Message in the current page language (ui.js provides hbText).
 function text(key, fallback) {
@@ -22,8 +23,38 @@ function showAnswer(text) {
   }
 }
 
+// While waiting, show what the assistant is doing, so the visitor knows to wait.
+const WAIT_STEPS = [
+  ["status_step_1", "Searching the catalog..."],
+  ["status_step_2", "Checking each branch's stock..."],
+  ["status_step_3", "Preparing your answer..."],
+];
+let waitTimer = null;
+
+function startWaiting() {
+  let step = 0;
+  const show = () => showStatus(text(WAIT_STEPS[step][0], WAIT_STEPS[step][1]), false, true);
+  show();
+  waitTimer = setInterval(() => {
+    if (step < WAIT_STEPS.length - 1) {
+      step += 1;
+    }
+    show();
+  }, 2500);
+}
+
+function stopWaiting() {
+  clearInterval(waitTimer);
+  waitTimer = null;
+}
+
+function setBusy(busy) {
+  button.disabled = busy;
+  chips.forEach((chip) => { chip.disabled = busy; });
+}
+
 // Example questions: fill the box and send.
-document.querySelectorAll(".chip").forEach((chip) => {
+chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     input.value = chip.textContent;
     form.requestSubmit();
@@ -39,9 +70,9 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  button.disabled = true;
+  setBusy(true);
   answerBox.innerHTML = "";
-  showStatus(text("status_thinking", "Thinking"), false, true);
+  startWaiting();
 
   try {
     const response = await fetch("/api/ask", {
@@ -51,16 +82,20 @@ form.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
+      stopWaiting();
       showStatus(text("status_rejected", "Your question could not be sent. Please check it and try again."), true);
       return;
     }
 
     const data = await response.json();
+    stopWaiting();
     showStatus("", false);
     showAnswer(data.answer);
   } catch (error) {
+    stopWaiting();
     showStatus(text("status_unreachable", "The assistant service is not reachable right now. Please try again later."), true);
   } finally {
-    button.disabled = false;
+    stopWaiting();
+    setBusy(false);
   }
 });

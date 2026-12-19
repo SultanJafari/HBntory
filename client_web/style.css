@@ -401,3 +401,33 @@ main { position: relative; z-index: 1; margin-top: -72px; }
 }
 
 .ai-notice { margin: 16px 0 0; color: var(--muted); font-size: .85rem; }
+
+
+
+
+/* Waiting: spinner and progress messages */
+#status.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#status.loading::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-soft);
+  border-top-color: var(--primary);
+  animation: spin .8s linear infinite;
+}
+
+#status.loading::after { content: none; animation: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.chip:disabled { opacity: .5; cursor: not-allowed; }
+.chip:disabled:hover { border-color: var(--border); background: var(--surface); color: var(--text); }
