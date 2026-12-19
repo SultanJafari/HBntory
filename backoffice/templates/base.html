@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HBNTORY</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script>
     // Set the saved theme and sidebar state before the page is drawn, so nothing jumps.
@@ -21,7 +22,7 @@
   {% block topbar %}
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="{{ url_for('auth.home') }}">
-      <span class="brand__mark"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg></span>
+      <span class="brand__mark"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt=""></span>
       <span class="brand__text">HBNTORY</span>
     </a>
     {% if g.current_user %}

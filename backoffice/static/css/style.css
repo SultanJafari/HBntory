@@ -217,7 +217,7 @@ body:has(.sidebar) .page { max-width: none; margin: 0; margin-inline-start: var(
 
 /* ---------- Home ---------- */
 .section-title { margin: 8px 0 14px; font-size: 17px; }
-.actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.actions-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 .action-card { display: flex; align-items: center; gap: 16px; padding: 20px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s, border-color .15s; }
 .action-card:hover { border-color: var(--pine); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .action-card__icon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--pine); background: var(--pine-tint); border-radius: 12px; }
@@ -283,3 +283,24 @@ body:has(.login) .page { max-width: none; margin: 0; padding: 0; }
   .login { grid-template-columns: 1fr; }
   .login__art { display: none; }
 }
+
+
+
+.branch-item__name { flex: 1; }
+.branch-item__actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.branch-item__actions form { margin: 0; }
+
+
+
+
+
+/* Logo */
+.brand__mark img { display: block; width: 26px; height: 26px; }
+.login__logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  background: url("../img/logo.svg") center / contain no-repeat;
+}
+:root[data-theme="dark"] .login__logo { background-image: url("../img/logo-dark.svg"); }
