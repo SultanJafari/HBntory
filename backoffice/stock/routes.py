@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from auth.guards import role_required
 from db import engine
-from i18n import inject_i18n
+from language import inject_i18n
 from models import Branch
 from services.product_client import (
     ProductNotFound, ProductServiceUnavailable, get_product,

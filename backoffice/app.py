@@ -11,7 +11,7 @@ def create_app():
     @app.route("/health")
     def health():
         return {"status": "ok"}
-    from i18n import i18n as i18n_bp
+    from language import i18n as i18n_bp
     app.register_blueprint(i18n_bp)
     from auth.routes import auth as auth_bp
     app.register_blueprint(auth_bp)
