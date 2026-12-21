@@ -5,7 +5,6 @@ const statusLine = document.getElementById("status");
 const answerBox = document.getElementById("answer");
 const chips = document.querySelectorAll(".chip");
 
-// Message in the current page language (ui.js provides hbText).
 function text(key, fallback) {
   return (window.hbText && window.hbText(key)) || fallback;
 }
@@ -23,7 +22,6 @@ function showAnswer(text) {
   }
 }
 
-// While waiting, show what the assistant is doing, so the visitor knows to wait.
 const WAIT_STEPS = [
   ["status_step_1", "Searching the catalog..."],
   ["status_step_2", "Checking each branch's stock..."],
@@ -53,7 +51,6 @@ function setBusy(busy) {
   chips.forEach((chip) => { chip.disabled = busy; });
 }
 
-// Example questions: fill the box and send.
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     input.value = chip.textContent;

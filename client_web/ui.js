@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  // Where the "Staff login" button goes (the Backoffice login page).
   var BACKOFFICE_LOGIN_URL = "http://localhost:8000/login";
 
   var TEXT = {
@@ -84,12 +83,10 @@
   var theme = read("hb-theme") || (prefersDark ? "dark" : "light");
   var lang = read("hb-lang") === "ar" ? "ar" : "en";
 
-  // script.js uses this to show messages in the current language.
   window.hbText = function (key) {
     return TEXT[lang][key];
   };
 
-  // Set the theme right away, so the page does not flash the wrong colors.
   root.setAttribute("data-theme", theme);
 
   function render() {
