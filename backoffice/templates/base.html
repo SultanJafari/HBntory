@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script>
-    // Set the saved theme and sidebar state before the page is drawn, so nothing jumps.
+
     (function () {
       var saved = null, side = null;
       try { saved = localStorage.getItem("hb-theme"); side = localStorage.getItem("hb-sidebar"); } catch (e) {}
@@ -86,7 +86,7 @@
   </main>
 
   <script>
-    // Texts the scripts need, already in the current language.
+
     var LABELS = {
       show: {{ _("Show")|tojson }}, hide: {{ _("Hide")|tojson }},
       dark: {{ _("Dark mode")|tojson }}, light: {{ _("Light mode")|tojson }}
@@ -100,7 +100,7 @@
       button.setAttribute("aria-pressed", show);
     }
 
-    // Dark / light switch (in the header and on the login page).
+
     (function () {
       var button = document.getElementById("theme-toggle");
       if (!button) { return; }
@@ -121,7 +121,6 @@
       label();
     })();
 
-    // Sidebar: collapse on a computer, slide in on a phone.
     (function () {
       var button = document.getElementById("sidebar-toggle");
       if (!button) { return; }

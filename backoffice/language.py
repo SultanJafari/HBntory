@@ -45,7 +45,7 @@ i18n.app_context_processor(inject_i18n)
 
 @i18n.route("/lang/<code>")
 def switch(code):
-    # Go back to the page the user came from, but only if it is on this same site.
+
     target = "/"
     came_from = urlparse(request.referrer or "")
     if came_from.netloc == request.host and came_from.path.startswith("/") and not came_from.path.startswith("//"):

@@ -17,7 +17,6 @@ from services.stock import (
 )
 
 stock = Blueprint("stock", __name__)
-# Gives the stock templates _() even when the app was built without the i18n blueprint (page tests).
 stock.app_context_processor(inject_i18n)
 
 

@@ -64,7 +64,7 @@ def branch_names(engine):
         return set(s.scalars(select(Branch.name)).all())
 
 
-# --- Edit ---
+
 
 def test_edit_branch_renames_it(client, engine):
     branch_id = add_branch(engine, "Jeddah")
@@ -97,7 +97,6 @@ def test_edit_unknown_branch_is_404(client):
     assert client.get("/admin/branches/999/edit").status_code == 404
 
 
-# --- Delete ---
 
 def test_delete_empty_branch(client, engine):
     branch_id = add_branch(engine, "Jeddah")
@@ -132,7 +131,6 @@ def test_delete_unknown_branch_is_404(client):
     assert client.post("/admin/branches/999/delete").status_code == 404
 
 
-# --- Access ---
 
 def test_employee_cannot_delete_branch(client, engine):
     branch_id = add_branch(engine, "Jeddah")
@@ -145,7 +143,6 @@ def test_employee_cannot_delete_branch(client, engine):
 
 
 
-# ---- Restoring deleted users ----
 
 def restore_url(client, user_id):
     with client.application.test_request_context():

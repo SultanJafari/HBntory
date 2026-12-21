@@ -2,7 +2,7 @@
 import re
 
 AR = {
-    # Navigation and shared
+
     "Home": "الرئيسية",
     "Users": "المستخدمون",
     "Branches": "الفروع",
@@ -26,7 +26,7 @@ AR = {
     "admin": "مدير",
     "user": "موظف",
 
-    # Login
+
     "Stock, branch by branch.": "المخزون، فرعاً بفرع.",
     "Add, remove and check the quantities of your branch in one place.": "أضف وأزل وتحقق من كميات فرعك في مكان واحد.",
     "Every change is checked before it is saved": "يُتحقق من كل تغيير قبل حفظه",
@@ -38,7 +38,8 @@ AR = {
     "Log in": "دخول",
     "Welcome back.": "أهلاً بعودتك.",
 
-    # Home
+
+
     "Welcome, {name}": "أهلاً، {name}",
     "What would you like to do today?": "ماذا تريد أن تفعل اليوم؟",
     "Manage users": "إدارة المستخدمين",
@@ -46,7 +47,7 @@ AR = {
     "View stock": "عرض المخزون",
     "Add or remove stock": "إضافة أو إزالة مخزون",
 
-    # Users
+
     "Create accounts for staff and assign them to a branch.": "أنشئ حسابات للموظفين واربطهم بفرع.",
     "New user": "مستخدم جديد",
     "Total accounts": "إجمالي الحسابات",
@@ -63,12 +64,12 @@ AR = {
     "New password": "كلمة المرور الجديدة",
     "Leave empty to keep the current password.": "اتركها فارغة للإبقاء على كلمة المرور الحالية.",
 
-    # Branches
+
     "{n} branches. Each user belongs to one of them.": "عدد الفروع: {n}. كل مستخدم ينتمي إلى أحدها.",
     "New branch": "فرع جديد",
     "Add branch": "إضافة فرع",
 
-    # Stock page
+
     "Stock: {branch}": "المخزون: {branch}",
     "{n} products": "المنتجات: {n}",
     "Check quantity": "التحقق من الكمية",
@@ -81,7 +82,7 @@ AR = {
     "SKU, e.g. HB-MON-2101": "الرمز، مثال HB-MON-2101",
     "No stock in this branch.": "لا يوجد مخزون في هذا الفرع.",
 
-    # Dashboard-style pages
+
     "Quick actions": "إجراءات سريعة",
     "Language": "اللغة",
     "Toggle menu": "إظهار/إخفاء القائمة",
@@ -101,12 +102,12 @@ AR = {
     "Out of stock": "نافد",
     "In stock": "متوفر",
 
-    # Branch names (data from the database)
+
     "Riyadh": "الرياض",
     "Jeddah": "جدة",
     "Jezan": "جازان",
 
-    # Messages: login and users (auth and admin routes)
+
     "Invalid username or password": "اسم المستخدم أو كلمة المرور غير صحيحة.",
     "Username and password are required": "اسم المستخدم وكلمة المرور مطلوبان.",
     "Choose a valid branch": "اختر فرعاً صالحاً.",
@@ -116,7 +117,7 @@ AR = {
     "Password must contain letters and numbers": "يجب أن تحتوي كلمة المرور على حروف وأرقام.",
     "Password must not contain the username": "يجب ألا تحتوي كلمة المرور على اسم المستخدم.",
 
-    # Messages: branches
+
     "Branch name is required": "اسم الفرع مطلوب.",
     "Branch already exists": "الفرع موجود مسبقاً.",
     "This branch has users or stock, so it cannot be deleted": "لا يمكن حذف هذا الفرع لأن فيه موظفين أو مخزون.",
@@ -125,14 +126,14 @@ AR = {
     "Back to branches": "العودة إلى الفروع",
     "Branch name": "اسم الفرع",
 
-    # Messages: stock (services and stock routes)
+
     "Quantity must be a positive whole number": "يجب أن تكون الكمية عدداً صحيحاً موجباً.",
     "Quantity must be a whole number.": "يجب أن تكون الكمية رقماً صحيحاً.",
     "Product service is unavailable. Stock cannot be added right now.": "خدمة المنتجات غير متاحة. لا يمكن إضافة المخزون الآن.",
     "Enter a SKU to look up.": "أدخل رمز المنتج للبحث.",
 }
 
-# Messages that contain numbers or names: regular expression -> Arabic text with {0}, {1} for the captured parts.
+
 PATTERNS = [
     (re.compile(r"^User (.+) created$"), "تم إنشاء المستخدم {0}."),
     (re.compile(r"^User (.+) updated$"), "تم تحديث المستخدم {0}."),
