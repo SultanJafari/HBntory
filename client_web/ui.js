@@ -110,7 +110,12 @@
     var langButton = document.getElementById("lang-toggle");
     var themeButton = document.getElementById("theme-toggle");
     if (langButton) { langButton.textContent = words.lang_button; }
-    if (themeButton) { themeButton.textContent = theme === "dark" ? words.theme_to_light : words.theme_to_dark; }
+    if (themeButton) {
+      var themeLabel = theme === "dark" ? words.theme_to_light : words.theme_to_dark;
+      themeButton.setAttribute("aria-label", themeLabel);
+      themeButton.setAttribute("title", themeLabel);
+    }
+
   }
 
   document.addEventListener("DOMContentLoaded", function () {

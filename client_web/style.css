@@ -429,3 +429,17 @@ main { position: relative; z-index: 1; margin-top: -72px; }
 
 .chip:disabled { opacity: .5; cursor: not-allowed; }
 .chip:disabled:hover { border-color: var(--border); background: var(--surface); color: var(--text); }
+
+
+
+/* Theme toggle: an icon (sun / moon) instead of text */
+#theme-toggle { width: 42px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+#theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] #theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] #theme-toggle .icon-moon { display: block; }
+
+
+
+/* The brand is now a link (staff login), so keep it looking like plain brand text */
+a.brand { color: inherit; text-decoration: none; cursor: default; }
