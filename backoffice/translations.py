@@ -18,6 +18,8 @@ AR = {
     "Delete": "حذف",
     "Active": "نشط",
     "Deleted": "محذوف",
+    "Restore": "استرجاع",
+    "User not found": "المستخدم غير موجود.",
     "Branch": "الفرع",
     "Username": "اسم المستخدم",
     "Password": "كلمة المرور",
@@ -31,7 +33,7 @@ AR = {
     "Each branch sees only its own stock": "كل فرع يرى مخزونه فقط",
     "Works on a phone as well as a computer": "يعمل على الجوال والكمبيوتر",
     "Staff only": "للموظفين فقط",
-    "Log in to the Backoffice": "تسجيل الدخول إلى لوحة الإدارة",
+    "Welcome back": "أهلاً بعودتك",
     "Enter your username and password.": "أدخل اسم المستخدم وكلمة المرور.",
     "Log in": "دخول",
     "Welcome back.": "أهلاً بعودتك.",
@@ -143,4 +145,5 @@ PATTERNS = [
     (re.compile(r"^Removed (\d+) x (.+)\.$"), "تمت إزالة {0} × {1}."),
     (re.compile(r"^Product (.+) does not exist in the catalog\.$"), "المنتج {0} غير موجود في الكتالوج."),
     (re.compile(r"^(.+): (\d+) in stock\.$"), "{0}: المتوفر {1} في المخزون."),
+    (re.compile(r"^User (.+) restored$"), "تم استرجاع المستخدم {0}.")
 ]

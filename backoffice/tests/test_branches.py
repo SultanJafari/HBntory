@@ -9,7 +9,7 @@ import auth.routes
 from app import create_app
 from models import Base, Branch, Stock, User
 from services.security import hash_password
-
+from flask import url_for
 
 @pytest.fixture
 def engine(monkeypatch):
@@ -140,3 +140,60 @@ def test_employee_cannot_delete_branch(client, engine):
     response = client.post(f"/admin/branches/{branch_id}/delete")
     assert response.status_code in (302, 403)
     assert "Jeddah" in branch_names(engine)
+
+
+
+
+
+# ---- Restoring deleted users ----
+
+def restore_url(client, user_id):
+    with client.application.test_request_context():
+        return url_for("admin.restore_user", user_id=user_id)
+
+
+def login(client, username, password):
+    return client.post("/login", data={"username": username, "password": password})
+
+
+def make_deleted_user(engine, username="omar"):
+    with Session(engine) as s:
+        branch = s.scalar(select(Branch))
+        user = User(username=username, role="user", branch_id=branch.id,
+                    password_hash=hash_password("omar-pass"), is_deleted=True)
+        s.add(user)
+        s.commit()
+        return user.id
+
+
+def test_admin_can_restore_deleted_user(client, engine):
+    user_id = make_deleted_user(engine)
+    login(client, "admin", "admin-pass")
+    response = client.post(restore_url(client, user_id))
+    assert response.status_code == 302
+    with Session(engine) as s:
+        assert s.get(User, user_id).is_deleted is False
+
+
+def test_restored_user_can_log_in_again(client, engine):
+    user_id = make_deleted_user(engine)
+    login(client, "admin", "admin-pass")
+    client.post(restore_url(client, user_id))
+    other = client.application.test_client()
+    response = login(other, "omar", "omar-pass")
+    assert response.status_code == 302
+
+
+def test_regular_user_cannot_restore(client, engine):
+    user_id = make_deleted_user(engine)
+    login(client, "sara", "sara-pass")
+    response = client.post(restore_url(client, user_id))
+    assert response.status_code != 200
+    with Session(engine) as s:
+        assert s.get(User, user_id).is_deleted is True
+
+
+def test_restore_unknown_user_does_not_crash(client):
+    login(client, "admin", "admin-pass")
+    response = client.post(restore_url(client, 9999))
+    assert response.status_code == 302

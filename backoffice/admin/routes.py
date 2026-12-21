@@ -122,6 +122,24 @@ def branch_ids_in_use(db_session):
     return with_users | with_stock
 
 
+
+
+@admin.route("/users/<int:user_id>/restore", methods=["POST"])
+@role_required("admin")
+def restore_user(user_id):
+    with Session(engine) as db_session:
+        user = db_session.get(User, user_id)
+        if user is None or user.role != "user" or not user.is_deleted:
+            flash("User not found", "error")
+            return redirect(url_for("admin.list_users"))
+        user.is_deleted = False
+        db_session.commit()
+        flash(f"User {user.username} restored")
+    return redirect(url_for("admin.list_users"))
+
+
+
+
 @admin.route("/branches", methods=["GET", "POST"])
 @role_required("admin")
 def branches():
