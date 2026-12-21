@@ -10,9 +10,9 @@
       </div>
 
       <div class="login__card">
-        <span class="login__logo" role="img" aria-label="HBNTORY"></span>
-        <p class="login__brand">HBNTORY</p>
-        <h1>{{ _("Log in to the Backoffice") }}</h1>
+        <span class="login__logo" role="img" aria-label="HBntory"></span>
+        <p class="login__brand">HBntory</p>
+        <h1>{{ _("Welcome back") }}</h1>
         <p class="page-sub">{{ _("Enter your username and password.") }}</p>
         <form method="post" class="auth__form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -38,36 +38,11 @@
         </form>
       </div>
 
-      <p class="login__foot">{{ _("Staff only") }} · HBNTORY</p>
+      <p class="login__foot">{{ _("Staff only") }} · HBntory</p>
     </div>
 
     <aside class="login__art" aria-hidden="true">
-            <svg viewBox="0 0 420 300" fill="none">
-        <defs>
-          <pattern id="art-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#7fd8b0" opacity=".25"/></pattern>
-          <symbol id="art-pin" viewBox="0 0 48 48">
-            <path d="M24 3C15 3 8 10 8 18.5C8 29.5 24 43 24 43C24 43 40 29.5 40 18.5C40 10 33 3 24 3Z" fill="#FFFFFF"/>
-            <path d="M24 9L32.7 14V24L24 29L15.3 24V14Z" fill="#1F6F53"/>
-            <path d="M15.3 14L24 19L32.7 14M24 19V29" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
-          </symbol>
-        </defs>
-        <rect width="420" height="300" rx="8" fill="url(#art-dots)"/>
-        <g stroke="#7fd8b0" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8" opacity=".85">
-          <path d="M210 158C180 196 130 210 92 222"/>
-          <path d="M210 158C250 200 300 216 332 238"/>
-          <path d="M92 222C140 262 280 268 332 238"/>
-        </g>
-        <g stroke="#7fd8b0" stroke-width="1.5" opacity=".4">
-          <ellipse cx="210" cy="158" rx="62" ry="18"/>
-          <ellipse cx="210" cy="158" rx="96" ry="28"/>
-        </g>
-        <ellipse cx="210" cy="158" rx="30" ry="9" fill="#F2A623"/>
-        <use href="#art-pin" x="160" y="68" width="100" height="100"/>
-        <ellipse cx="92" cy="222" rx="18" ry="6" fill="#7fd8b0" opacity=".7"/>
-        <use href="#art-pin" x="63" y="170" width="58" height="58"/>
-        <ellipse cx="332" cy="238" rx="18" ry="6" fill="#7fd8b0" opacity=".7"/>
-        <use href="#art-pin" x="303" y="186" width="58" height="58"/>
-      </svg>
+                 <img src="{{ url_for('static', filename='img/login-art.svg') }}" alt="">
       <h2>{{ _("Stock, branch by branch.") }}</h2>
       <p>{{ _("Add, remove and check the quantities of your branch in one place.") }}</p>
     </aside>

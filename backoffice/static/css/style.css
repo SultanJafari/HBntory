@@ -304,3 +304,22 @@ body:has(.login) .page { max-width: none; margin: 0; padding: 0; }
   background: url("../img/logo.svg") center / contain no-repeat;
 }
 :root[data-theme="dark"] .login__logo { background-image: url("../img/logo-dark.svg"); }
+
+
+
+
+/* Login: centered card on a full green page (no split) */
+.login { display: block; position: relative; min-height: 100vh; overflow: hidden; background: linear-gradient(160deg, #0f2e22 0%, #1f6f53 100%); }
+.login__main { position: relative; z-index: 1; min-height: 100vh; padding: 24px 20px 28px; }
+.login__tools { position: absolute; top: 16px; inset-inline-end: 16px; z-index: 2; padding: 4px 8px; border-radius: 12px; background: rgba(255, 255, 255, .92); }
+:root[data-theme="dark"] .login__tools { background: rgba(19, 30, 25, .92); }
+.login__card { max-width: 400px; padding: 32px 28px 28px; border-radius: 20px; background: #ffffff; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+:root[data-theme="dark"] .login__card { background: #16241e; }
+.login__foot { color: #cfe6da; }
+.login__art, [dir="rtl"] .login__art { display: block; position: absolute; inset: 0; padding: 0; clip-path: none; background: none; pointer-events: none; }
+.login__art img { position: absolute; inset: 0; margin: auto; width: min(1100px, 130%); max-width: none; height: auto; opacity: .6; }
+.login__art h2, .login__art p { display: none; }
+
+@media (max-width: 560px) {
+  .login__art, [dir="rtl"] .login__art { display: none; }
+}
