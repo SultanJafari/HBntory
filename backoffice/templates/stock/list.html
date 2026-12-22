@@ -24,17 +24,6 @@
   </div>
 
   <div class="stock-panels" id="adjust">
-    <section class="card panel">
-      <h2 class="panel__title">{{ _("Check quantity") }}</h2>
-      <form method="get" action="{{ url_for('stock.query_stock') }}">
-        <div class="field">
-          <label for="query-sku">{{ _("SKU") }}</label>
-          <input class="control" id="query-sku" name="sku" placeholder="{{ _('SKU to look up') }}" required>
-        </div>
-        <button type="submit" class="btn btn--outline">{{ _("Check quantity") }}</button>
-      </form>
-    </section>
-
     <section class="card panel panel--add">
       <h2 class="panel__title">{{ _("Add stock") }}</h2>
       <form method="post" action="{{ url_for('stock.add_to_stock') }}">
